@@ -2,78 +2,258 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17251d">
-  <title>El Ganso Salvaje</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251b">
+<title>El Ganso Salvaje</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --verde: #10251b;
+  --verde2: #19432d;
+  --oro: #e8bd61;
+  --rojo: #a52d2d;
+  --blanco: #fff9e9;
+}
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #17251d;
-      color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #245238 0%, var(--verde) 75%);
+  color: var(--blanco);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  padding: 22px;
+}
 
-    main {
-      width: 100%;
-      max-width: 600px;
-    }
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 20px 0 35px;
+}
 
-    .ganso {
-      font-size: 90px;
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
+.marco {
+  border: 3px solid var(--oro);
+  border-radius: 22px;
+  padding: 24px 20px;
+  box-shadow: 0 0 0 5px #10251b, 0 0 0 7px #b58b3e;
+}
 
-    h1 {
-      font-size: clamp(36px, 9vw, 58px);
-      line-height: 1.1;
-      margin: 0 0 20px;
-      font-weight: 900;
-    }
+.mascota {
+  width: min(230px, 65vw);
+  height: auto;
+  margin: 0 auto 8px;
+  display: block;
+}
 
-    p {
-      font-size: 23px;
-      line-height: 1.5;
-      margin: 12px 0;
-    }
+h1 {
+  color: var(--oro);
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 9vw, 58px);
+  line-height: 1;
+  margin: 10px 0 12px;
+  text-shadow: 2px 3px #542e16;
+}
 
-    .estado {
-      display: inline-block;
-      margin-top: 28px;
-      padding: 16px 22px;
-      border: 3px solid #ffffff;
-      border-radius: 12px;
-      font-size: 20px;
-      font-weight: bold;
-    }
-  </style>
+.subtitulo {
+  font-size: 21px;
+  margin: 12px 0 25px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  margin: 15px auto;
+  padding: 16px 12px;
+  border: 3px solid var(--oro);
+  border-radius: 16px;
+  color: white;
+  font-size: clamp(20px, 5vw, 25px);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #593d19;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #593d19;
+}
+
+button:focus-visible {
+  outline: 5px solid white;
+  outline-offset: 5px;
+}
+
+.empezar { background: #176638; }
+.continuar { background: #174e78; }
+.resultados { background: #982b2b; }
+.volver { background: #41483f; }
+
+.pie {
+  color: var(--oro);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+  margin-top: 28px;
+}
+
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+
+.mensaje {
+  background: #fff9e9;
+  color: #17251d;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 22px 0;
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: bold;
+}
+
+h2 {
+  color: var(--oro);
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+</style>
 </head>
 
 <body>
-  <main>
-    <div class="ganso" aria-hidden="true">🪿</div>
+<main>
+<div class="marco">
 
-    <h1>EL GANSO SALVAJE</h1>
+<!-- MASCOTA VECTORIAL -->
+<svg class="mascota" viewBox="0 0 240 230"
+     role="img" aria-label="Ganso blanco con gorro de Navidad">
 
-    <p>¡Que empiece el intercambio!</p>
+  <!-- Cuerpo -->
+  <ellipse cx="112" cy="166" rx="76" ry="48" fill="#fff9e9"/>
+  <path d="M66 158 Q20 120 48 107 Q75 112 100 148"
+        fill="#e9e3d4"/>
+  <path d="M151 172 Q195 142 201 163 Q190 188 155 193"
+        fill="#e9e3d4"/>
 
-    <div class="estado">
-      Aplicación en preparación
-    </div>
+  <!-- Cuello -->
+  <path d="M91 153 Q75 116 93 76 Q105 48 135 57
+           Q157 70 145 99 Q131 123 135 157 Z"
+        fill="#fff9e9"/>
 
-    <p>Pronto comenzará el juego.</p>
-  </main>
+  <!-- Cabeza -->
+  <ellipse cx="126" cy="62" rx="47" ry="39" fill="#fff9e9"/>
+
+  <!-- Pico -->
+  <path d="M160 73 Q215 65 224 80 Q205 97 158 88 Z"
+        fill="#e58a22" stroke="#a95716" stroke-width="2"/>
+  <path d="M178 84 Q198 84 216 80"
+        fill="none" stroke="#9a4c13" stroke-width="2"/>
+
+  <!-- Ojo travieso -->
+  <path d="M133 57 Q151 45 166 57"
+        fill="none" stroke="#263126" stroke-width="4"
+        stroke-linecap="round"/>
+  <ellipse cx="153" cy="61" rx="4" ry="7" fill="#263126"/>
+  <path d="M130 48 Q149 39 166 48"
+        fill="none" stroke="#263126" stroke-width="4"
+        stroke-linecap="round"/>
+
+  <!-- Gorro navideño -->
+  <path d="M82 42 Q94 -1 153 18 Q173 24 179 40
+           Q139 26 104 54 Z" fill="#a52d2d"/>
+  <path d="M81 42 Q127 23 177 40 L173 51
+           Q126 34 85 54 Z" fill="#fff9e9"/>
+  <circle cx="153" cy="17" r="10" fill="#fff9e9"/>
+
+  <!-- Pañuelo -->
+  <path d="M91 116 Q119 132 151 113 L158 139
+           Q124 154 96 138 Z" fill="#a52d2d"/>
+  <path d="M145 132 L168 158 L150 160 L136 140"
+        fill="#a52d2d"/>
+  <path d="M103 125 L112 132 M127 128 L136 135"
+        stroke="#e8bd61" stroke-width="3"/>
+
+  <!-- Patas -->
+  <path d="M91 204 L89 218 M135 205 L139 218"
+        stroke="#d88a26" stroke-width="6"
+        stroke-linecap="round"/>
+  <path d="M77 219 L101 219 M128 219 L151 219"
+        stroke="#d88a26" stroke-width="6"
+        stroke-linecap="round"/>
+</svg>
+
+<!-- PORTADA -->
+<section id="inicio" class="pantalla activa">
+  <h1>EL GANSO<br>SALVAJE</h1>
+  <p class="subtitulo">¡Que empiece el intercambio!</p>
+
+  <button class="empezar" onclick="mostrar('preparar')">
+    ▶ EMPEZAR PARTIDA
+  </button>
+
+  <button class="continuar" onclick="mostrar('continuar')">
+    ↻ CONTINUAR PARTIDA
+  </button>
+
+  <button class="resultados" onclick="mostrar('resultados')">
+    🏆 RESULTADOS
+  </button>
+
+  <p class="pie">Elegante por fuera, salvaje por dentro.</p>
+</section>
+
+<!-- PREPARAR -->
+<section id="preparar" class="pantalla">
+  <h2>¡A preparar la partida!</h2>
+  <div class="mensaje">
+    El siguiente paso será elegir la partida y registrar a los jugadores.
+    <br><br>
+    ¡Que nadie esconda su ganso!
+  </div>
+  <button class="volver" onclick="mostrar('inicio')">
+    ← VOLVER AL INICIO
+  </button>
+</section>
+
+<!-- CONTINUAR -->
+<section id="continuar" class="pantalla">
+  <h2>Continuar partida</h2>
+  <div class="mensaje">
+    Todavía no hay ninguna partida guardada.
+  </div>
+  <button class="volver" onclick="mostrar('inicio')">
+    ← VOLVER AL INICIO
+  </button>
+</section>
+
+<!-- RESULTADOS -->
+<section id="resultados" class="pantalla">
+  <h2>Resultados</h2>
+  <div class="mensaje">
+    Todavía no hay resultados.
+    <br><br>
+    ¡Primero tendremos que jugar!
+  </div>
+  <button class="volver" onclick="mostrar('inicio')">
+    ← VOLVER AL INICIO
+  </button>
+</section>
+
+</div>
+</main>
+
+<script>
+function mostrar(nombre) {
+  document.querySelectorAll('.pantalla').forEach(p => {
+    p.classList.remove('activa');
+  });
+  document.getElementById(nombre).classList.add('activa');
+  window.scrollTo(0, 0);
+}
+</script>
 </body>
 </html>
