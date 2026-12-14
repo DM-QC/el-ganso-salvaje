@@ -205,6 +205,18 @@ h2 {
   .pie { margin-top: 8px; }
 }
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://qmygeitcvkgfpfzjeeym.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_-7rGzjhLOe8wpVMJNMW71w_xmuOgRsM';
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+</script>
+  
 </head>
 
 <body>
