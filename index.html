@@ -12,80 +12,109 @@
   --verde: #10251b;
   --verde2: #19432d;
   --oro: #e8bd61;
-  --rojo: #a52d2d;
   --blanco: #fff9e9;
 }
 * { box-sizing: border-box; }
 
-body {
+html, body {
   margin: 0;
+  min-height: 100%;
+}
+
+body {
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at center, #245238 0%, var(--verde) 75%);
+  min-height: 100svh;
+  background: radial-gradient(ellipse at center, #245238, var(--verde) 78%);
   color: var(--blanco);
   font-family: Arial, Helvetica, sans-serif;
-  text-align: center;
-  padding: 22px;
+  padding: 12px;
 }
 
 main {
   width: 100%;
-  max-width: 650px;
+  max-width: 1050px;
+  min-height: calc(100vh - 24px);
+  min-height: calc(100svh - 24px);
   margin: auto;
-  padding: 20px 0 35px;
+  display: flex;
+  align-items: center;
 }
 
 .marco {
+  width: 100%;
   border: 3px solid var(--oro);
-  border-radius: 22px;
-  padding: 24px 20px;
-  box-shadow: 0 0 0 5px #10251b, 0 0 0 7px #b58b3e;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 0 0 4px #10251b, 0 0 0 6px #b58b3e;
+}
+
+.portada {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.ilustracion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
 }
 
 .mascota {
-  width: min(230px, 65vw);
-  height: auto;
-  margin: 0 auto 8px;
   display: block;
+  width: 100%;
+  max-width: 390px;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.contenido {
+  min-width: 0;
+  text-align: center;
 }
 
 h1 {
   color: var(--oro);
   font-family: Georgia, serif;
-  font-size: clamp(38px, 9vw, 58px);
-  line-height: 1;
-  margin: 10px 0 12px;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 0.98;
+  margin: 5px 0 12px;
   text-shadow: 2px 3px #542e16;
 }
 
 .subtitulo {
-  font-size: 21px;
-  margin: 12px 0 25px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(17px, 2.4vw, 23px);
+  margin: 10px 0 20px;
 }
 
 button {
   display: block;
   width: 100%;
-  min-height: 76px;
-  margin: 15px auto;
-  padding: 16px 12px;
+  min-height: 66px;
+  margin: 12px auto;
+  padding: 13px 10px;
   border: 3px solid var(--oro);
-  border-radius: 16px;
+  border-radius: 15px;
   color: white;
-  font-size: clamp(20px, 5vw, 25px);
+  font-size: clamp(19px, 2.5vw, 24px);
   font-weight: 900;
   cursor: pointer;
-  box-shadow: 0 5px 0 #593d19;
+  box-shadow: 0 4px 0 #593d19;
 }
 
 button:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 #593d19;
+  box-shadow: 0 1px 0 #593d19;
 }
 
 button:focus-visible {
   outline: 5px solid white;
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 
 .empezar { background: #176638; }
@@ -96,16 +125,16 @@ button:focus-visible {
 .pie {
   color: var(--oro);
   font-family: Georgia, serif;
-  font-size: 20px;
+  font-size: 17px;
   font-style: italic;
-  margin-top: 28px;
+  margin: 20px 0 3px;
 }
 
 .pantalla { display: none; }
 .pantalla.activa { display: block; }
 
 .mensaje {
-  background: #fff9e9;
+  background: var(--blanco);
   color: #17251d;
   border-radius: 14px;
   padding: 22px;
@@ -121,6 +150,60 @@ h2 {
   font-size: 32px;
 }
 
+/* MÓVILES */
+@media (max-width: 650px) {
+  body { padding: 8px; }
+
+  main {
+    min-height: calc(100vh - 16px);
+    min-height: calc(100svh - 16px);
+  }
+
+  .marco { padding: 12px 10px; }
+
+  .portada {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .mascota {
+    width: auto;
+    height: clamp(115px, 25svh, 190px);
+    max-width: 100%;
+    max-height: 25svh;
+    object-fit: contain;
+  }
+
+  h1 {
+    font-size: clamp(34px, 9vw, 46px);
+    margin: 2px 0 5px;
+  }
+
+  .subtitulo {
+    font-size: 17px;
+    margin: 5px 0 10px;
+  }
+
+  button {
+    min-height: 62px;
+    margin: 9px auto;
+    font-size: clamp(18px, 5vw, 22px);
+  }
+
+  .pie {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+}
+
+/* PANTALLAS BAJAS */
+@media (max-height: 650px) {
+  .marco { padding: 8px; }
+  .mascota { max-height: 58vh; }
+  button { min-height: 52px; margin: 7px auto; }
+  .subtitulo { margin: 5px 0; }
+  .pie { margin-top: 8px; }
+}
 </style>
 </head>
 
@@ -128,85 +211,37 @@ h2 {
 <main>
 <div class="marco">
 
-<!-- MASCOTA VECTORIAL -->
-<svg class="mascota" viewBox="0 0 240 230"
-     role="img" aria-label="Ganso blanco con gorro de Navidad">
-
-  <!-- Cuerpo -->
-  <ellipse cx="112" cy="166" rx="76" ry="48" fill="#fff9e9"/>
-  <path d="M66 158 Q20 120 48 107 Q75 112 100 148"
-        fill="#e9e3d4"/>
-  <path d="M151 172 Q195 142 201 163 Q190 188 155 193"
-        fill="#e9e3d4"/>
-
-  <!-- Cuello -->
-  <path d="M91 153 Q75 116 93 76 Q105 48 135 57
-           Q157 70 145 99 Q131 123 135 157 Z"
-        fill="#fff9e9"/>
-
-  <!-- Cabeza -->
-  <ellipse cx="126" cy="62" rx="47" ry="39" fill="#fff9e9"/>
-
-  <!-- Pico -->
-  <path d="M160 73 Q215 65 224 80 Q205 97 158 88 Z"
-        fill="#e58a22" stroke="#a95716" stroke-width="2"/>
-  <path d="M178 84 Q198 84 216 80"
-        fill="none" stroke="#9a4c13" stroke-width="2"/>
-
-  <!-- Ojo travieso -->
-  <path d="M133 57 Q151 45 166 57"
-        fill="none" stroke="#263126" stroke-width="4"
-        stroke-linecap="round"/>
-  <ellipse cx="153" cy="61" rx="4" ry="7" fill="#263126"/>
-  <path d="M130 48 Q149 39 166 48"
-        fill="none" stroke="#263126" stroke-width="4"
-        stroke-linecap="round"/>
-
-  <!-- Gorro navideño -->
-  <path d="M82 42 Q94 -1 153 18 Q173 24 179 40
-           Q139 26 104 54 Z" fill="#a52d2d"/>
-  <path d="M81 42 Q127 23 177 40 L173 51
-           Q126 34 85 54 Z" fill="#fff9e9"/>
-  <circle cx="153" cy="17" r="10" fill="#fff9e9"/>
-
-  <!-- Pañuelo -->
-  <path d="M91 116 Q119 132 151 113 L158 139
-           Q124 154 96 138 Z" fill="#a52d2d"/>
-  <path d="M145 132 L168 158 L150 160 L136 140"
-        fill="#a52d2d"/>
-  <path d="M103 125 L112 132 M127 128 L136 135"
-        stroke="#e8bd61" stroke-width="3"/>
-
-  <!-- Patas -->
-  <path d="M91 204 L89 218 M135 205 L139 218"
-        stroke="#d88a26" stroke-width="6"
-        stroke-linecap="round"/>
-  <path d="M77 219 L101 219 M128 219 L151 219"
-        stroke="#d88a26" stroke-width="6"
-        stroke-linecap="round"/>
-</svg>
-
-<!-- PORTADA -->
 <section id="inicio" class="pantalla activa">
-  <h1>EL GANSO<br>SALVAJE</h1>
-  <p class="subtitulo">¡Que empiece el intercambio!</p>
+  <div class="portada">
 
-  <button class="empezar" onclick="mostrar('preparar')">
-    ▶ EMPEZAR PARTIDA
-  </button>
+    <div class="ilustracion">
+      <img class="mascota"
+           src="ganso-mascota.png"
+           alt="El Ganso Salvaje, nuestra mascota navideña">
+    </div>
 
-  <button class="continuar" onclick="mostrar('continuar')">
-    ↻ CONTINUAR PARTIDA
-  </button>
+    <div class="contenido">
+      <h1>EL GANSO<br>SALVAJE</h1>
+      <p class="subtitulo">¡Que empiece el intercambio!</p>
 
-  <button class="resultados" onclick="mostrar('resultados')">
-    🏆 RESULTADOS
-  </button>
+      <button class="empezar" onclick="mostrar('preparar')">
+        ▶ EMPEZAR PARTIDA
+      </button>
 
-  <p class="pie">Elegante por fuera, salvaje por dentro.</p>
+      <button class="continuar" onclick="mostrar('continuar')">
+        ↻ CONTINUAR PARTIDA
+      </button>
+
+      <button class="resultados" onclick="mostrar('resultados')">
+        🏆 RESULTADOS
+      </button>
+
+      <p class="pie">Elegante por fuera, salvaje por dentro.</p>
+    </div>
+
+  </div>
 </section>
 
-<!-- PREPARAR -->
 <section id="preparar" class="pantalla">
   <h2>¡A preparar la partida!</h2>
   <div class="mensaje">
@@ -219,25 +254,17 @@ h2 {
   </button>
 </section>
 
-<!-- CONTINUAR -->
 <section id="continuar" class="pantalla">
   <h2>Continuar partida</h2>
-  <div class="mensaje">
-    Todavía no hay ninguna partida guardada.
-  </div>
+  <div class="mensaje">Todavía no hay ninguna partida guardada.</div>
   <button class="volver" onclick="mostrar('inicio')">
     ← VOLVER AL INICIO
   </button>
 </section>
 
-<!-- RESULTADOS -->
 <section id="resultados" class="pantalla">
   <h2>Resultados</h2>
-  <div class="mensaje">
-    Todavía no hay resultados.
-    <br><br>
-    ¡Primero tendremos que jugar!
-  </div>
+  <div class="mensaje">Todavía no hay resultados. ¡Primero tendremos que jugar!</div>
   <button class="volver" onclick="mostrar('inicio')">
     ← VOLVER AL INICIO
   </button>
