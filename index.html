@@ -267,17 +267,35 @@ supabaseClient
   </div>
 </section>
 
+
 <section id="preparar" class="pantalla">
   <h2>¡A preparar la partida!</h2>
+
   <div class="mensaje">
-    El siguiente paso será elegir la partida y registrar a los jugadores.
+    Elige qué partida vamos a jugar.
     <br><br>
     ¡Que nadie esconda su ganso!
   </div>
+
+  <div class="opciones-partida">
+    <button onclick="elegirPartida(1)">
+      PARTIDA 1 · PRÁCTICA
+    </button>
+
+    <button onclick="elegirPartida(2)">
+      PARTIDA 2 · OFICIAL
+    </button>
+
+    <button onclick="elegirPartida(3)">
+      PARTIDA 3 · REVANCHA
+    </button>
+  </div>
+
   <button class="volver" onclick="mostrar('inicio')">
     ← VOLVER AL INICIO
   </button>
 </section>
+
 
 <section id="continuar" class="pantalla">
   <h2>Continuar partida</h2>
@@ -305,6 +323,10 @@ function mostrar(nombre) {
   });
   document.getElementById(nombre).classList.add('activa');
   window.scrollTo(0, 0);
+}
+  function elegirPartida(numero) {
+  console.log('Partida elegida:', numero);
+  alert('Has elegido la partida ' + numero);
 }
 </script>
 </body>
