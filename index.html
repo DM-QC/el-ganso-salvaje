@@ -792,15 +792,7 @@ async function cargarCategorias() {
           `.grupo-categoria[data-categoria="${idCategoria}"] .boton-categoria`
         );
       
-        const casillas = p.querySelectorAll('input[type="checkbox"]');
-      
-        const haySeleccionados = Array.from(casillas).some(
-          casilla => participantesSeleccionados.has(casilla.value)
-        );
-      
-        if (boton) {
-          boton.classList.toggle('seleccionada', haySeleccionados);
-        }
+        actualizarColorCategoria(idCategoria);
       });
 
       document.querySelectorAll('.grupo-categoria').forEach(g => {
