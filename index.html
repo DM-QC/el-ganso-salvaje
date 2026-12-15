@@ -335,6 +335,19 @@ h2 {
   color: #183c2b;
 }
 
+.campos-acceso select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 16px;
+  font-size: 18px;
+  border: 2px solid #c5a45b;
+  border-radius: 10px;
+  background: #fffdf5;
+  color: #183c2b;
+}
+
 /* BOTONES DE ACCESO Y PANTALLAS INTERIORES */
 
 .pantalla:not(#inicio) > button,
@@ -507,6 +520,25 @@ h2 {
   color: white;
   border-color: var(--oro);
 }
+
+/* BOTONES DEL CENSO EN UNA FILA */
+
+.botones-censo {
+  width: var(--ancho-contenido);
+  margin: 12px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.botones-censo button {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 8px 5px;
+  font-size: clamp(13px, 2vw, 17px);
+}
   
 </style>
 
@@ -669,28 +701,32 @@ supabaseClient
 <section id="censo" class="pantalla">
   <h2>Censo de Gansos</h2>
 
-  <div class="mensaje">
-    Partida seleccionada: <span id="numero-partida"></span>
+<div class="mensaje mensaje-censo">
+  <span>
+    Partida: <span id="numero-partida"></span>
     <br>
     Elige una categoría para localizar participantes.
-  </div>
+  </span>
+
+  <span id="contador-participantes">
+    Seleccionados: 0
+  </span>
+</div>
 
   <div id="lista-categorias">
     Cargando categorías...
   </div>
 
   <div id="lista-participantes"></div>
-  <button class="empezar" onclick="mostrar('nuevo-jugador')">
-    + AÑADIR NUEVO GANSO
-  </button>
+  <div class="botones-censo">
+    <button class="empezar" onclick="mostrar('nuevo-jugador')">
+      + AÑADIR GANSO
+    </button>
   
-  <p id="contador-participantes" class="mensaje">
-    Participantes seleccionados: 0
-  </p>
-
-  <button class="empezar" onclick="confirmarParticipantes()">
-    CONFIRMAR PARTICIPANTES
-  </button>
+    <button class="empezar" onclick="confirmarParticipantes()">
+      CONFIRMAR
+    </button>
+  </div>
 
   <button class="volver" onclick="mostrar('preparar')">
     ← VOLVER
