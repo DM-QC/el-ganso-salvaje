@@ -502,7 +502,7 @@ h2 {
 
 /* CATEGORÍAS CON PARTICIPANTES SELECCIONADOS */
 
-.boton-categoria.seleccionada {
+.boton-categoria.resaltada {
   background: var(--rojo);
   color: white;
   border-color: var(--oro);
@@ -1025,11 +1025,11 @@ function actualizarColorCategoria(idCategoria) {
     casilla => participantesSeleccionados.has(casilla.value)
   );
 
-  const estaDesplegada = panel.style.display !== 'none';
+  const estaAbierta = panel.style.display !== 'none';
 
   boton.classList.toggle(
-    'seleccionada',
-    haySeleccionados || estaDesplegada
+    'resaltada',
+    estaAbierta || haySeleccionados
   );
 }
   
