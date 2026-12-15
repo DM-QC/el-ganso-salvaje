@@ -400,6 +400,38 @@ h2 {
   text-align: left;
 }
 
+.boton-editar-jugador {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  margin-left: auto;
+  font-size: 19px;
+  line-height: 1;
+  border: 1px solid #c5a45b;
+  border-radius: 8px;
+  background: #fffdf5;
+  color: #183c2b;
+  cursor: pointer;
+}
+
+.eliminar {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  padding: 10px;
+  border: 2px solid #a52a2a;
+  border-radius: 10px;
+  background: #a52a2a;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+  
 .fila-participante input {
   width: 22px;
   height: 22px;
@@ -924,6 +956,10 @@ supabaseClient
     💾 GUARDAR CAMBIOS
   </button>
 
+  <button class="eliminar" onclick="eliminarJugador()">
+    🗑️ ELIMINAR JUGADOR
+  </button>
+
   <button class="volver" onclick="mostrar('censo')">
     ← VOLVER AL CENSO
   </button>
@@ -980,6 +1016,134 @@ let partidaSeleccionada = null;
 let participantesSeleccionados = new Set();
 let jugadorEnEdicion = null;
 
+async function eliminarJugador() {
+  if (!jugadorEnEdicion) {
+    alert('No hay ningún jugador seleccionado.');
+    return;
+  }
+
+  const confirmacion = confirm(
+    '¿Quieres eliminar o retirar a este jugador?'
+  );
+
+  if (!confirmacion) return;
+
+  const boton = document.querySelector(
+    '#editar-jugador button.eliminar'
+  );
+
+  boton.disabled = true;
+  boton.textContent = 'PROCESANDO...';
+
+  try {
+    const { data: jugador, error: errorJugador } =
+      await supabaseClient
+        .from('players')
+        .select('id, alias, photo_url')
+        .eq('id', jugadorEnEdicion)
+        .single();
+
+    if (errorJugador) throw errorJugador;
+
+    const id = jugador.id;
+
+    const comprobaciones = await Promise.all([
+      supabaseClient.from('game_players')
+        .select('player_id').eq('player_id', id).limit(1),
+
+      supabaseClient.from('game_results')
+        .select('winning_player_id')
+        .eq('winning_player_id', id).limit(1),
+
+      supabaseClient.from('gifts')
+        .select('current_holder_id')
+        .eq('current_holder_id', id).limit(1),
+
+      supabaseClient.from('gifts')
+        .select('donor_id')
+        .eq('donor_id', id).limit(1),
+
+      supabaseClient.from('thefts')
+        .select('to_player_id')
+        .eq('to_player_id', id).limit(1),
+
+      supabaseClient.from('thefts')
+        .select('from_player_id')
+        .eq('from_player_id', id).limit(1)
+    ]);
+
+    const errorConsulta = comprobaciones.find(r => r.error);
+    if (errorConsulta) throw errorConsulta.error;
+
+    const tieneHistorial = comprobaciones.some(
+      resultado => resultado.data.length > 0
+    );
+
+    if (tieneHistorial) {
+      const { error } = await supabaseClient
+        .from('players')
+        .update({ active: false })
+        .eq('id', id);
+
+      if (error) throw error;
+
+      participantesSeleccionados.delete(id);
+      alert(jugador.alias + ' ha sido retirado del censo. Su historial se conserva.');
+
+    } else {
+      const { error } = await supabaseClient
+        .from('players')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+
+      participantesSeleccionados.delete(id);
+
+      if (
+        jugador.photo_url &&
+        !jugador.photo_url.endsWith('/Huevo.png')
+      ) {
+        const parteUrl = jugador.photo_url.split('/fotos-gansos/')[1];
+
+        if (parteUrl) {
+          const archivoFoto = decodeURIComponent(
+            parteUrl.split('?')[0]
+          );
+
+          const { error: errorFoto } =
+            await supabaseClient.storage
+              .from('fotos-gansos')
+              .remove([archivoFoto]);
+
+          if (errorFoto) {
+            console.error('No se pudo borrar la fotografía:', errorFoto);
+            alert(
+              'La ficha se ha eliminado, pero no se ha podido borrar su fotografía.'
+            );
+          } else {
+            alert('Ficha y fotografía eliminadas correctamente.');
+          }
+        } else {
+          alert('Ficha eliminada correctamente.');
+        }
+      } else {
+        alert('Ficha eliminada correctamente.');
+      }
+    }
+
+    jugadorEnEdicion = null;
+    mostrar('censo');
+
+  } catch (error) {
+    console.error('Error al eliminar jugador:', error);
+    alert('No se ha podido eliminar o retirar al jugador. No se han completado los cambios.');
+  } finally {
+    boton.disabled = false;
+    boton.textContent = '🗑️ ELIMINAR JUGADOR';
+  }
+}
+  
 async function cargarCategoriasNuevoJugador() {
   const selector = document.getElementById('categoria-nuevo-jugador');
 
@@ -1253,7 +1417,8 @@ async function cargarCategorias() {
   const { data: miembros, error: errorParticipantes } =
     await supabaseClient
       .from('players')
-      .select('alias_catalog_id');
+      .select('alias_catalog_id')
+      .eq('active', true);
 
   if (errorParticipantes) {
     lista.textContent = 'No se han podido consultar los participantes.';
@@ -1496,6 +1661,7 @@ async function cargarParticipantes(idCategoria, nombreCategoria, lista) {
     .from('players')
     .select('id, alias, photo_url')
     .eq('alias_catalog_id', idCategoria)
+    .eq('active', true)
     .order('alias');
 
   if (error) {
