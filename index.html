@@ -401,8 +401,40 @@ supabaseClient
   <button class="empezar" onclick="iniciarSesion()">
     ENTRAR
   </button>
-
+  
+  <button class="volver" onclick="recuperarContrasena()">
+    RECUPERAR CONTRASEÑA
+  </button>
+  
   <p id="error-acceso"></p>
+</section>
+
+<section id="nueva-clave" class="pantalla">
+  <h2>Nueva contraseña</h2>
+
+  <div class="mensaje">
+    Introduce tu nueva contraseña para recuperar el acceso.
+  </div>
+
+  <div class="campos-acceso">
+    <input
+      type="password"
+      id="nueva-contrasena"
+      placeholder="Nueva contraseña"
+    >
+
+    <input
+      type="password"
+      id="confirmar-contrasena"
+      placeholder="Repite la contraseña"
+    >
+  </div>
+
+  <button class="empezar" onclick="guardarNuevaContrasena()">
+    GUARDAR CONTRASEÑA
+  </button>
+
+  <p id="error-nueva-clave"></p>
 </section>
   
 <section id="inicio" class="pantalla">
@@ -560,6 +592,70 @@ async function iniciarSesion() {
   document.getElementById('clave-organizador').value = '';
   mostrar('inicio');
 }
+
+async function recuperarContrasena() {
+  const correo = document.getElementById('correo-organizador').value.trim();
+  const mensaje = document.getElementById('error-acceso');
+
+  mensaje.textContent = '';
+
+  if (!correo) {
+    mensaje.textContent = 'Escribe primero tu correo electrónico.';
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(
+    correo,
+    {
+      redirectTo: 'https://dm-qc.github.io/el-ganso-salvaje/'
+    }
+  );
+
+  if (error) {
+    mensaje.textContent = 'No se ha podido enviar el correo. Inténtalo de nuevo.';
+    return;
+  }
+
+  mensaje.textContent = 'Si el correo está registrado, recibirás instrucciones para recuperar tu contraseña.';
+}
+
+async function guardarNuevaContrasena() {
+  const clave = document.getElementById('nueva-contrasena').value;
+  const confirmar = document.getElementById('confirmar-contrasena').value;
+  const mensaje = document.getElementById('error-nueva-clave');
+
+  mensaje.textContent = '';
+
+  if (clave.length < 8) {
+    mensaje.textContent = 'La contraseña debe tener al menos 8 caracteres.';
+    return;
+  }
+
+  if (clave !== confirmar) {
+    mensaje.textContent = 'Las contraseñas no coinciden.';
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: clave
+  });
+
+  if (error) {
+    mensaje.textContent = 'No se ha podido cambiar la contraseña. Solicita un nuevo enlace.';
+    return;
+  }
+
+  document.getElementById('nueva-contrasena').value = '';
+  document.getElementById('confirmar-contrasena').value = '';
+
+  mensaje.textContent = '¡Contraseña actualizada! Ya puedes entrar.';
+}
+
+supabaseClient.auth.onAuthStateChange((evento) => {
+  if (evento === 'PASSWORD_RECOVERY') {
+    mostrar('nueva-clave');
+  }
+});
   
 </script>
 </body>
