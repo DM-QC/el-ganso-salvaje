@@ -499,6 +499,14 @@ h2 {
     font-size: 18px;
   }
 }
+
+/* CATEGORÍAS CON PARTICIPANTES SELECCIONADOS */
+
+.boton-categoria.seleccionada {
+  background: var(--rojo);
+  color: white;
+  border-color: var(--oro);
+}
   
 </style>
 
@@ -761,7 +769,8 @@ async function cargarCategorias() {
   categoriasVisibles.forEach(categoria => {
     const grupo = document.createElement('div');
     grupo.className = 'grupo-categoria';
-
+    grupo.dataset.categoria = categoria.id;
+    
     const boton = document.createElement('button');
     boton.type = 'button';
     boton.className = 'boton-categoria';
@@ -769,6 +778,7 @@ async function cargarCategorias() {
 
     const panel = document.createElement('div');
     panel.className = 'participantes-categoria';
+    panel.dataset.categoria = categoria.id;
     panel.style.display = 'none';
 
     boton.addEventListener('click', async () => {
@@ -791,6 +801,7 @@ async function cargarCategorias() {
           categoria.alias_name,
           panel
         );
+      actualizarColorCategoria(categoria.id);
       }
     });
 
@@ -963,8 +974,10 @@ async function cargarParticipantes(idCategoria, nombreCategoria, lista) {
       } else {
         participantesSeleccionados.delete(participante.id);
       }
+    
+      actualizarColorCategoria(idCategoria);
     });
-
+    
     const foto = document.createElement('img');
     foto.src = participante.photo_url || '';
     foto.alt = 'Foto de ' + participante.alias;
@@ -978,6 +991,24 @@ async function cargarParticipantes(idCategoria, nombreCategoria, lista) {
 
     lista.appendChild(fila);
   });
+}
+
+function actualizarColorCategoria(idCategoria) {
+  const boton = document.querySelector(
+    `.grupo-categoria[data-categoria="${idCategoria}"] .boton-categoria`
+  );
+
+  if (!boton) return;
+
+  const participantes = document.querySelectorAll(
+    `.participantes-categoria[data-categoria="${idCategoria}"] input[type="checkbox"]`
+  );
+
+  const haySeleccionados = Array.from(participantes).some(
+    casilla => casilla.checked
+  );
+
+  boton.classList.toggle('seleccionada', haySeleccionados);
 }
   
 </script>
