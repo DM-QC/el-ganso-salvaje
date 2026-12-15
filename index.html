@@ -994,18 +994,20 @@ async function cargarParticipantes(idCategoria, nombreCategoria, lista) {
 }
 
 function actualizarColorCategoria(idCategoria) {
+  const panel = document.querySelector(
+    `.participantes-categoria[data-categoria="${idCategoria}"]`
+  );
+
   const boton = document.querySelector(
     `.grupo-categoria[data-categoria="${idCategoria}"] .boton-categoria`
   );
 
-  if (!boton) return;
+  if (!panel || !boton) return;
 
-  const participantes = document.querySelectorAll(
-    `.participantes-categoria[data-categoria="${idCategoria}"] input[type="checkbox"]`
-  );
+  const casillas = panel.querySelectorAll('input[type="checkbox"]');
 
-  const haySeleccionados = Array.from(participantes).some(
-    casilla => casilla.checked
+  const haySeleccionados = Array.from(casillas).some(
+    casilla => participantesSeleccionados.has(casilla.value)
   );
 
   boton.classList.toggle('seleccionada', haySeleccionados);
