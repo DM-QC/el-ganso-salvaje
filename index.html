@@ -205,29 +205,59 @@ h2 {
   .pie { margin-top: 8px; }
 }
 
-  .opciones-partida {
+/* BOTONES DE ELECCIÓN DE PARTIDA */
+
+.opciones-partida {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin: 25px auto;
-  width: 90%;
-  max-width: 420px;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+  margin: 14px auto;
 }
 
 .opciones-partida button {
-  background: #123b30;
-  color: #f5d98b;
-  border: 2px solid #c9a64b;
+  background: var(--verde2);
+  color: var(--oro);
+  border: 2px solid var(--oro);
   border-radius: 12px;
-  padding: 16px;
-  font-size: 16px;
+  min-height: 52px;
+  margin: 0;
+  padding: 10px;
+  font-family: Georgia, serif;
+  font-size: 17px;
   font-weight: bold;
-  cursor: pointer;
+  box-shadow: 0 3px 0 #593d19;
 }
 
 .opciones-partida button:hover {
-  background: #8b2525;
-  color: #ffffff;
+  background: #982b2b;
+  color: var(--blanco);
+}
+
+/* PANTALLAS INTERIORES */
+
+.pantalla:not(#inicio) {
+  text-align: center;
+  width: 100%;
+}
+
+.pantalla:not(#inicio) h2 {
+  margin: 8px 0 14px;
+}
+
+.pantalla:not(#inicio) .mensaje {
+  margin: 12px auto;
+  max-width: 650px;
+  padding: 14px;
+  font-size: 18px;
+}
+
+.pantalla:not(#inicio) .volver {
+  max-width: 380px;
+  min-height: 48px;
+  margin: 12px auto 4px;
+  font-size: 17px;
 }
   
 </style>
