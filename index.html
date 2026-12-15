@@ -362,6 +362,50 @@ h2 {
   padding: 9px;
   font-size: clamp(15px, 2vw, 19px);
 }
+
+/* LISTA DEL CENSO DE GANSOS */
+
+#lista-participantes {
+  width: var(--ancho-contenido);
+  max-height: 55vh;
+  margin: 20px auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fila-participante {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #c5a45b;
+  border-radius: 10px;
+  background: #fffdf5;
+  color: #183c2b;
+  font-size: 16px;
+  text-align: left;
+}
+
+.fila-participante input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: #b28b36;
+}
+
+.fila-participante img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.fila-participante span {
+  font-weight: bold;
+}
   
 </style>
 
@@ -527,7 +571,11 @@ supabaseClient
   <div class="mensaje">
     Partida seleccionada: <span id="numero-partida"></span>
     <br>
-    Aquí prepararemos la lista de participantes.
+    Selecciona los participantes de esta partida.
+  </div>
+
+  <div id="lista-participantes">
+    Cargando participantes...
   </div>
 
   <button class="volver" onclick="mostrar('preparar')">
@@ -566,6 +614,8 @@ function mostrar(nombre) {
   if (nombre === 'censo' && partidaSeleccionada !== null) {
     document.getElementById('numero-partida').textContent =
       ['Práctica', 'Oficial', 'Revancha'][partidaSeleccionada - 1];
+
+    cargarParticipantes();
   }
 
   window.scrollTo(0, 0);
@@ -702,6 +752,52 @@ async function cerrarSesion() {
   }
 
   mostrar('acceso');
+}
+
+async function cargarParticipantes() {
+  const lista = document.getElementById('lista-participantes');
+
+  lista.textContent = 'Cargando participantes...';
+
+  const { data, error } = await supabaseClient
+    .from('players')
+    .select('id, alias, photo_url')
+    .order('alias');
+
+  if (error) {
+    lista.textContent = 'No se ha podido cargar el censo. Inténtalo de nuevo.';
+    console.error('Error al cargar participantes:', error.message);
+    return;
+  }
+
+  lista.innerHTML = '';
+
+  if (!data || data.length === 0) {
+    lista.textContent = 'Todavía no hay participantes registrados.';
+    return;
+  }
+
+  data.forEach(participante => {
+    const fila = document.createElement('label');
+    fila.className = 'fila-participante';
+
+    const casilla = document.createElement('input');
+    casilla.type = 'checkbox';
+    casilla.value = participante.id;
+
+    const foto = document.createElement('img');
+    foto.src = participante.photo_url || '';
+    foto.alt = 'Foto de ' + participante.alias;
+
+    const nombre = document.createElement('span');
+    nombre.textContent = participante.alias;
+
+    fila.appendChild(casilla);
+    fila.appendChild(foto);
+    fila.appendChild(nombre);
+
+    lista.appendChild(fila);
+  });
 }
   
 </script>
