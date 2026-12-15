@@ -703,10 +703,57 @@ supabaseClient
   </div>
 
   <div id="lista-regalos"></div>
+  <button class="empezar" onclick="mostrar('nuevo-jugador')">
+    + AÑADIR JUGADOR
+  </button>
 
   <button class="volver" onclick="mostrar('censo')">
     ← VOLVER AL CENSO
   </button>
+</section>
+
+<section id="nuevo-jugador" class="pantalla">
+  <h2>Nuevo jugador</h2>
+
+  <div class="mensaje">
+    ¡Un nuevo ganso se une a la bandada!
+  </div>
+
+  <div class="campos-acceso">
+    <input
+      type="text"
+      id="alias-nuevo-jugador"
+      placeholder="Nombre o alias del jugador"
+    >
+
+    <label for="foto-nuevo-jugador">
+      Foto del jugador (opcional)
+    </label>
+
+    <input
+      type="file"
+      id="foto-nuevo-jugador"
+      accept="image/*"
+      capture="environment"
+    >
+
+    <img
+      id="vista-foto-nuevo-jugador"
+      style="display:none; width:120px; height:120px; object-fit:cover; border-radius:50%; margin:12px auto;"
+      alt="Vista previa del nuevo jugador"
+    >
+    
+  </div>
+
+  <button class="empezar" onclick="guardarNuevoJugador()">
+    GUARDAR JUGADOR
+  </button>
+
+  <button class="volver" onclick="mostrar('regalos')">
+    ← VOLVER A REGALOS
+  </button>
+
+  <p id="error-nuevo-jugador"></p>
 </section>
   
 <section id="continuar" class="pantalla">
@@ -1063,6 +1110,21 @@ function actualizarColorCategoria(idCategoria) {
   document.getElementById('contador-participantes').textContent =
     'Participantes seleccionados: ' + participantesSeleccionados.size;
 }
+
+document.getElementById('foto-nuevo-jugador')
+  .addEventListener('change', function() {
+    const archivo = this.files[0];
+    const vista = document.getElementById('vista-foto-nuevo-jugador');
+
+    if (!archivo) {
+      vista.style.display = 'none';
+      vista.src = '';
+      return;
+    }
+
+    vista.src = URL.createObjectURL(archivo);
+    vista.style.display = 'block';
+  });
   
 </script>
 </body>
