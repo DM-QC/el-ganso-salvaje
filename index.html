@@ -542,14 +542,22 @@ h2 {
 
 /* CABECERA DEL CENSO */
 
+
+/* CABECERA DEL CENSO */
+
 .cabecera-censo {
   width: var(--ancho-contenido);
   margin: 10px auto 16px;
+  padding: 12px;
+  box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   text-align: left;
+  background: var(--blanco);
+  color: #17251d;
+  border-radius: 14px;
 }
 
 .info-censo {
@@ -576,7 +584,7 @@ h2 {
   padding: 9px 12px;
   border: 1px solid var(--oro);
   border-radius: 10px;
-  color: var(--oro);
+  color: #17251d;
   font-size: 15px;
   font-weight: 900;
   text-align: center;
@@ -585,6 +593,7 @@ h2 {
 @media (max-width: 650px) {
   .cabecera-censo {
     gap: 7px;
+    padding: 9px;
   }
 
   .info-censo {
