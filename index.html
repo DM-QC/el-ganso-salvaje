@@ -684,6 +684,10 @@ supabaseClient
     Participantes seleccionados: 0
   </p>
 
+  <button class="empezar" onclick="confirmarParticipantes()">
+    CONFIRMAR PARTICIPANTES
+  </button>
+
   <button class="volver" onclick="mostrar('preparar')">
     ← VOLVER
   </button>
@@ -824,6 +828,20 @@ async function cargarCategorias() {
 function elegirPartida(numero) {
   partidaSeleccionada = numero;
   mostrar('censo');
+}
+
+function confirmarParticipantes() {
+  const total = participantesSeleccionados.size;
+
+  if (total < 4) {
+    alert(
+      '¡Todavía faltan participantes! Necesitas al menos 4 y has seleccionado ' +
+      total + '.'
+    );
+    return;
+  }
+
+  alert('¡Perfecto! Has seleccionado ' + total + ' participantes.');
 }
 
 async function iniciarSesion() {
