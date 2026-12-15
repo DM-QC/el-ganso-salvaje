@@ -680,6 +680,10 @@ supabaseClient
   </div>
 
   <div id="lista-participantes"></div>
+  <button class="empezar" onclick="mostrar('nuevo-jugador')">
+    + AÑADIR NUEVO GANSO
+  </button>
+  
   <p id="contador-participantes" class="mensaje">
     Participantes seleccionados: 0
   </p>
@@ -703,10 +707,6 @@ supabaseClient
   </div>
 
   <div id="lista-regalos"></div>
-  <button class="empezar" onclick="mostrar('nuevo-jugador')">
-    + AÑADIR JUGADOR
-  </button>
-
   <button class="volver" onclick="mostrar('censo')">
     ← VOLVER AL CENSO
   </button>
@@ -726,23 +726,25 @@ supabaseClient
       placeholder="Nombre o alias del jugador"
     >
 
-    <label for="foto-nuevo-jugador">
-      Foto del jugador (opcional)
-    </label>
+    <select id="categoria-nuevo-jugador" required>
+      <option value="">Selecciona su categoría</option>
+    </select>
 
-    <input
-      type="file"
-      id="foto-nuevo-jugador"
-      accept="image/*"
-      capture="environment"
-    >
-
-    <img
-      id="vista-foto-nuevo-jugador"
-      style="display:none; width:120px; height:120px; object-fit:cover; border-radius:50%; margin:12px auto;"
-      alt="Vista previa del nuevo jugador"
-    >
-    
+    <div id="zona-foto-nuevo-jugador">
+      <label for="foto-nuevo-jugador">
+        Foto del jugador (opcional)
+      </label>
+      <input
+        type="file"
+        id="foto-nuevo-jugador"
+        accept="image/*"
+      >
+      <img
+        id="vista-foto-nuevo-jugador"
+        style="display:none; width:120px; height:120px; object-fit:cover; border-radius:50%; margin:12px auto;"
+        alt="Vista previa del nuevo jugador"
+      >
+    </div>
   </div>
 
   <button class="empezar" onclick="guardarNuevoJugador()">
@@ -790,7 +792,9 @@ function mostrar(nombre) {
 
     cargarCategorias();
   }
-
+  if (nombre === 'nuevo-jugador') {
+    cargarCategoriasNuevoJugador();
+  }  
   window.scrollTo(0, 0);
 }
 
@@ -798,6 +802,33 @@ let partidaSeleccionada = null;
 
 let participantesSeleccionados = new Set();
 
+async function cargarCategoriasNuevoJugador() {
+  const selector = document.getElementById('categoria-nuevo-jugador');
+
+  selector.innerHTML = '<option value="">Cargando categorías...</option>';
+
+  const { data, error } = await supabaseClient
+    .from('alias_catalog')
+    .select('id, alias_name')
+    .eq('active', true)
+    .order('alias_name');
+
+  if (error) {
+    selector.innerHTML = '<option value="">Error al cargar categorías</option>';
+    console.error(error.message);
+    return;
+  }
+
+  selector.innerHTML = '<option value="">Selecciona su categoría</option>';
+
+  data.forEach(categoria => {
+    const opcion = document.createElement('option');
+    opcion.value = categoria.id;
+    opcion.textContent = categoria.alias_name;
+    selector.appendChild(opcion);
+  });
+}
+  
 async function cargarCategorias() {
   const lista = document.getElementById('lista-categorias');
 
@@ -1124,6 +1155,23 @@ document.getElementById('foto-nuevo-jugador')
 
     vista.src = URL.createObjectURL(archivo);
     vista.style.display = 'block';
+  });
+
+document.getElementById('categoria-nuevo-jugador')
+  .addEventListener('change', function() {
+    const categoria = this.options[this.selectedIndex].textContent.trim();
+    const zonaFoto = document.getElementById('zona-foto-nuevo-jugador');
+    const archivo = document.getElementById('foto-nuevo-jugador');
+    const vista = document.getElementById('vista-foto-nuevo-jugador');
+
+    if (categoria === 'Huevo') {
+      zonaFoto.style.display = 'none';
+      archivo.value = '';
+      vista.src = '';
+      vista.style.display = 'none';
+    } else {
+      zonaFoto.style.display = 'block';
+    }
   });
   
 </script>
