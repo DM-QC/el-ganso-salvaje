@@ -334,6 +334,24 @@ h2 {
   background: #fffdf5;
   color: #183c2b;
 }
+
+/* BOTONES DE ACCESO Y PANTALLAS INTERIORES */
+
+.pantalla:not(#inicio) > button,
+.pantalla:not(#inicio) .campos-acceso + button {
+  width: var(--ancho-contenido);
+  min-height: 52px;
+  margin: 12px auto;
+  padding: 9px;
+  font-size: clamp(15px, 2vw, 19px);
+}
+
+@media (max-width: 650px) {
+  .pantalla:not(#inicio) > button,
+  .pantalla:not(#inicio) .campos-acceso + button {
+    min-height: 48px;
+  }
+}
   
 </style>
 
