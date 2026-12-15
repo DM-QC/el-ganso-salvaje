@@ -853,10 +853,8 @@ async function cerrarSesion() {
 
 async function cargarCategorias() {
   const lista = document.getElementById('lista-categorias');
-  const participantes = document.getElementById('lista-participantes');
 
   lista.textContent = 'Cargando categorías...';
-  participantes.innerHTML = '';
 
   const { data, error } = await supabaseClient
     .from('alias_catalog')
@@ -872,7 +870,7 @@ async function cargarCategorias() {
 
   lista.innerHTML = '';
 
-  const { data: participantes, error: errorParticipantes } =
+  const { data: miembros, error: errorParticipantes } =
     await supabaseClient
       .from('players')
       .select('alias_catalog_id');
@@ -884,7 +882,7 @@ async function cargarCategorias() {
   }
 
   const categoriasConMiembros = new Set(
-    participantes.map(p => p.alias_catalog_id)
+    miembros.map(p => p.alias_catalog_id)
   );
 
   const categoriasVisibles = data.filter(categoria =>
@@ -930,55 +928,6 @@ async function cargarCategorias() {
     grupo.appendChild(boton);
     grupo.appendChild(panel);
     lista.appendChild(grupo);
-  });
-}
-
-async function cargarParticipantes(idCategoria, nombreCategoria, lista) {
-  lista.innerHTML = 'Cargando participantes...';
-
-  const { data, error } = await supabaseClient
-    .from('players')
-    .select('id, alias, photo_url')
-    .eq('alias_catalog_id', idCategoria)
-    .order('alias');
-
-  if (error) {
-    lista.textContent = 'No se han podido cargar los participantes.';
-    console.error(error.message);
-    return;
-  }
-
-  lista.innerHTML = '';
-
-  data.forEach(participante => {
-    const fila = document.createElement('label');
-    fila.className = 'fila-participante';
-
-    const casilla = document.createElement('input');
-    casilla.type = 'checkbox';
-    casilla.value = participante.id;
-    casilla.checked = participantesSeleccionados.has(participante.id);
-
-    casilla.addEventListener('change', () => {
-      if (casilla.checked) {
-        participantesSeleccionados.add(participante.id);
-      } else {
-        participantesSeleccionados.delete(participante.id);
-      }
-    });
-
-    const foto = document.createElement('img');
-    foto.src = participante.photo_url || '';
-    foto.alt = 'Foto de ' + participante.alias;
-
-    const nombre = document.createElement('span');
-    nombre.textContent = participante.alias;
-
-    fila.appendChild(casilla);
-    fila.appendChild(foto);
-    fila.appendChild(nombre);
-
-    lista.appendChild(fila);
   });
 }
   
