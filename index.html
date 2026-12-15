@@ -719,6 +719,86 @@ function mostrar(nombre) {
 let partidaSeleccionada = null;
 
 let participantesSeleccionados = new Set();
+
+async function cargarCategorias() {
+  const lista = document.getElementById('lista-categorias');
+
+  lista.textContent = 'Cargando categorías...';
+
+  const { data, error } = await supabaseClient
+    .from('alias_catalog')
+    .select('id, alias_name')
+    .eq('active', true)
+    .order('alias_name');
+
+  if (error) {
+    lista.textContent = 'No se han podido cargar las categorías.';
+    console.error(error.message);
+    return;
+  }
+
+  const { data: miembros, error: errorParticipantes } =
+    await supabaseClient
+      .from('players')
+      .select('alias_catalog_id');
+
+  if (errorParticipantes) {
+    lista.textContent = 'No se han podido consultar los participantes.';
+    console.error(errorParticipantes.message);
+    return;
+  }
+
+  const categoriasConMiembros = new Set(
+    miembros.map(p => p.alias_catalog_id)
+  );
+
+  const categoriasVisibles = data.filter(categoria =>
+    categoriasConMiembros.has(categoria.id)
+  );
+
+  lista.innerHTML = '';
+
+  categoriasVisibles.forEach(categoria => {
+    const grupo = document.createElement('div');
+    grupo.className = 'grupo-categoria';
+
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'boton-categoria';
+    boton.textContent = categoria.alias_name;
+
+    const panel = document.createElement('div');
+    panel.className = 'participantes-categoria';
+    panel.style.display = 'none';
+
+    boton.addEventListener('click', async () => {
+      const estabaAbierto = panel.style.display !== 'none';
+
+      document.querySelectorAll('.participantes-categoria').forEach(p => {
+        p.style.display = 'none';
+      });
+
+      document.querySelectorAll('.grupo-categoria').forEach(g => {
+        g.classList.remove('abierta');
+      });
+
+      if (!estabaAbierto) {
+        panel.style.display = 'flex';
+        grupo.classList.add('abierta');
+
+        await cargarParticipantes(
+          categoria.id,
+          categoria.alias_name,
+          panel
+        );
+      }
+    });
+
+    grupo.appendChild(boton);
+    grupo.appendChild(panel);
+    lista.appendChild(grupo);
+  });
+}
   
 function elegirPartida(numero) {
   partidaSeleccionada = numero;
