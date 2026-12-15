@@ -954,6 +954,7 @@ async function cargarCategoriasNuevoJugador() {
   });
 }
   
+
 async function cargarCategorias() {
   const lista = document.getElementById('lista-categorias');
 
@@ -990,17 +991,42 @@ async function cargarCategorias() {
     categoriasConMiembros.has(categoria.id)
   );
 
+  // Averiguar qué categorías contienen participantes seleccionados
+  let categoriasSeleccionadas = new Set();
+
+  if (participantesSeleccionados.size > 0) {
+    const { data: seleccionados, error: errorSeleccionados } =
+      await supabaseClient
+        .from('players')
+        .select('alias_catalog_id')
+        .in('id', [...participantesSeleccionados]);
+
+    if (errorSeleccionados) {
+      console.error(errorSeleccionados.message);
+    } else {
+      categoriasSeleccionadas = new Set(
+        seleccionados.map(p => p.alias_catalog_id)
+      );
+    }
+  }
+
   lista.innerHTML = '';
 
   categoriasVisibles.forEach(categoria => {
     const grupo = document.createElement('div');
     grupo.className = 'grupo-categoria';
     grupo.dataset.categoria = categoria.id;
-    
+
     const boton = document.createElement('button');
     boton.type = 'button';
     boton.className = 'boton-categoria';
     boton.textContent = categoria.alias_name;
+
+    // Recuperar el color según la selección guardada
+    boton.classList.toggle(
+      'resaltada',
+      categoriasSeleccionadas.has(categoria.id)
+    );
 
     const panel = document.createElement('div');
     panel.className = 'participantes-categoria';
@@ -1012,13 +1038,7 @@ async function cargarCategorias() {
 
       document.querySelectorAll('.participantes-categoria').forEach(p => {
         p.style.display = 'none';
-      
-        const idCategoria = p.dataset.categoria;
-        const boton = document.querySelector(
-          `.grupo-categoria[data-categoria="${idCategoria}"] .boton-categoria`
-        );
-      
-        actualizarColorCategoria(idCategoria);
+        actualizarColorCategoria(p.dataset.categoria);
       });
 
       document.querySelectorAll('.grupo-categoria').forEach(g => {
@@ -1034,7 +1054,8 @@ async function cargarCategorias() {
           categoria.alias_name,
           panel
         );
-      actualizarColorCategoria(categoria.id);
+
+        actualizarColorCategoria(categoria.id);
       }
     });
 
