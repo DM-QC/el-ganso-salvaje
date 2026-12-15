@@ -692,6 +692,22 @@ supabaseClient
     ← VOLVER
   </button>
 </section>
+
+<section id="regalos" class="pantalla">
+  <h2>Preparación de regalos</h2>
+
+  <div class="mensaje">
+    ¡Es hora de preparar los regalos!
+    <br>
+    Cada participante debe aportar uno.
+  </div>
+
+  <div id="lista-regalos"></div>
+
+  <button class="volver" onclick="mostrar('censo')">
+    ← VOLVER AL CENSO
+  </button>
+</section>
   
 <section id="continuar" class="pantalla">
   <h2>Continuar partida</h2>
@@ -841,7 +857,7 @@ function confirmarParticipantes() {
     return;
   }
 
-  alert('¡Perfecto! Has seleccionado ' + total + ' participantes.');
+  mostrar('regalos');
 }
 
 async function iniciarSesion() {
