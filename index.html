@@ -352,6 +352,16 @@ h2 {
     min-height: 48px;
   }
 }
+
+/* BOTÓN CERRAR SESIÓN */
+
+.contenido button.volver {
+  width: var(--ancho-contenido);
+  min-height: 48px;
+  margin: 12px auto;
+  padding: 9px;
+  font-size: clamp(15px, 2vw, 19px);
+}
   
 </style>
 
@@ -435,6 +445,15 @@ supabaseClient
   </button>
 
   <p id="error-nueva-clave"></p>
+
+<button
+  id="volver-acceso"
+  class="volver"
+  style="display:none"
+  onclick="volverAlAcceso()">
+  VOLVER AL ACCESO
+</button>
+  
 </section>
   
 <section id="inicio" class="pantalla">
@@ -460,6 +479,10 @@ supabaseClient
 
       <button class="resultados" onclick="mostrar('resultados')">
         🏆 RESULTADOS
+      </button>
+
+      <button class="volver" onclick="cerrarSesion()">
+        CERRAR SESIÓN
       </button>
 
       <p class="pie">Elegante por fuera, salvaje por dentro.</p>
@@ -649,6 +672,9 @@ async function guardarNuevaContrasena() {
   document.getElementById('confirmar-contrasena').value = '';
 
   mensaje.textContent = '¡Contraseña actualizada! Ya puedes entrar.';
+
+  await supabaseClient.auth.signOut();
+document.getElementById('volver-acceso').style.display = 'block';
 }
 
 supabaseClient.auth.onAuthStateChange((evento) => {
@@ -656,6 +682,27 @@ supabaseClient.auth.onAuthStateChange((evento) => {
     mostrar('nueva-clave');
   }
 });
+
+function volverAlAcceso() {
+  document.getElementById('error-acceso').textContent = '';
+  document.getElementById('correo-organizador').value = '';
+  document.getElementById('clave-organizador').value = '';
+
+  document.getElementById('volver-acceso').style.display = 'none';
+
+  mostrar('acceso');
+}
+
+async function cerrarSesion() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert('No se ha podido cerrar la sesión. Inténtalo de nuevo.');
+    return;
+  }
+
+  mostrar('acceso');
+}
   
 </script>
 </body>
