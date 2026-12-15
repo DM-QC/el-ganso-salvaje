@@ -406,6 +406,45 @@ h2 {
 .fila-participante span {
   font-weight: bold;
 }
+
+/* CATEGORÍAS DEL CENSO */
+
+#lista-categorias {
+  width: var(--ancho-contenido);
+  margin: 18px auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.boton-categoria {
+  min-height: 48px;
+  padding: 10px;
+  border: 2px solid #c5a45b;
+  border-radius: 10px;
+  background: #183c2b;
+  color: #fffdf5;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boton-categoria:hover {
+  background: #b28b36;
+  color: #183c2b;
+}
+
+/* LISTA DE PARTICIPANTES DE UNA CATEGORÍA */
+
+#lista-participantes {
+  width: var(--ancho-contenido);
+  max-height: 45vh;
+  margin: 18px auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
   
 </style>
 
@@ -571,12 +610,14 @@ supabaseClient
   <div class="mensaje">
     Partida seleccionada: <span id="numero-partida"></span>
     <br>
-    Selecciona los participantes de esta partida.
+    Elige una categoría para localizar participantes.
   </div>
 
-  <div id="lista-participantes">
-    Cargando participantes...
+  <div id="lista-categorias">
+    Cargando categorías...
   </div>
+
+  <div id="lista-participantes"></div>
 
   <button class="volver" onclick="mostrar('preparar')">
     ← VOLVER
@@ -615,7 +656,7 @@ function mostrar(nombre) {
     document.getElementById('numero-partida').textContent =
       ['Práctica', 'Oficial', 'Revancha'][partidaSeleccionada - 1];
 
-    cargarParticipantes();
+    cargarCategorias();
   }
 
   window.scrollTo(0, 0);
@@ -754,7 +795,41 @@ async function cerrarSesion() {
   mostrar('acceso');
 }
 
-async function cargarParticipantes() {
+async function cargarCategorias() {
+  const lista = document.getElementById('lista-categorias');
+  const participantes = document.getElementById('lista-participantes');
+
+  lista.textContent = 'Cargando categorías...';
+  participantes.innerHTML = '';
+
+  const { data, error } = await supabaseClient
+    .from('alias_catalog')
+    .select('id, alias_name')
+    .eq('active', true)
+    .order('alias_name');
+
+  if (error) {
+    lista.textContent = 'No se han podido cargar las categorías.';
+    console.error(error.message);
+    return;
+  }
+
+  lista.innerHTML = '';
+
+  data.forEach(categoria => {
+    const boton = document.createElement('button');
+    boton.className = 'boton-categoria';
+    boton.textContent = categoria.alias_name;
+
+    boton.addEventListener('click', () => {
+      cargarParticipantes(categoria.id, categoria.alias_name);
+    });
+
+    lista.appendChild(boton);
+  });
+}
+
+async function cargarParticipantes(idCategoria, nombreCategoria) {
   const lista = document.getElementById('lista-participantes');
 
   lista.textContent = 'Cargando participantes...';
@@ -762,20 +837,28 @@ async function cargarParticipantes() {
   const { data, error } = await supabaseClient
     .from('players')
     .select('id, alias, photo_url')
+    .eq('alias_catalog_id', idCategoria)
     .order('alias');
 
   if (error) {
-    lista.textContent = 'No se ha podido cargar el censo. Inténtalo de nuevo.';
-    console.error('Error al cargar participantes:', error.message);
+    lista.textContent = 'No se han podido cargar los participantes.';
+    console.error(error.message);
     return;
   }
 
   lista.innerHTML = '';
 
-  if (!data || data.length === 0) {
-    lista.textContent = 'Todavía no hay participantes registrados.';
-    return;
-  }
+  const titulo = document.createElement('h3');
+  titulo.textContent = nombreCategoria;
+  lista.appendChild(titulo);
+
+  const volver = document.createElement('button');
+  volver.className = 'boton-categoria';
+  volver.textContent = '← VOLVER A CATEGORÍAS';
+  volver.addEventListener('click', () => {
+    lista.innerHTML = '';
+  });
+  lista.appendChild(volver);
 
   data.forEach(participante => {
     const fila = document.createElement('label');
