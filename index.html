@@ -851,83 +851,52 @@ async function cerrarSesion() {
   mostrar('acceso');
 }
 
-async function cargarCategorias() {
-  const lista = document.getElementById('lista-categorias');
-
-  lista.textContent = 'Cargando categorías...';
+async function cargarParticipantes(idCategoria, nombreCategoria, lista) {
+  lista.textContent = 'Cargando participantes...';
 
   const { data, error } = await supabaseClient
-    .from('alias_catalog')
-    .select('id, alias_name')
-    .eq('active', true)
-    .order('alias_name');
+    .from('players')
+    .select('id, alias, photo_url')
+    .eq('alias_catalog_id', idCategoria)
+    .order('alias');
 
   if (error) {
-    lista.textContent = 'No se han podido cargar las categorías.';
+    lista.textContent = 'No se han podido cargar los participantes.';
     console.error(error.message);
     return;
   }
 
   lista.innerHTML = '';
 
-  const { data: miembros, error: errorParticipantes } =
-    await supabaseClient
-      .from('players')
-      .select('alias_catalog_id');
+  data.forEach(participante => {
+    const fila = document.createElement('label');
+    fila.className = 'fila-participante';
 
-  if (errorParticipantes) {
-    lista.textContent = 'No se han podido consultar los participantes.';
-    console.error(errorParticipantes.message);
-    return;
-  }
+    const casilla = document.createElement('input');
+    casilla.type = 'checkbox';
+    casilla.value = participante.id;
+    casilla.checked = participantesSeleccionados.has(participante.id);
 
-  const categoriasConMiembros = new Set(
-    miembros.map(p => p.alias_catalog_id)
-  );
-
-  const categoriasVisibles = data.filter(categoria =>
-    categoriasConMiembros.has(categoria.id)
-  );
-
-  categoriasVisibles.forEach(categoria => {
-    const grupo = document.createElement('div');
-    grupo.className = 'grupo-categoria';
-
-    const boton = document.createElement('button');
-    boton.type = 'button';
-    boton.className = 'boton-categoria';
-    boton.textContent = categoria.alias_name;
-
-    const panel = document.createElement('div');
-    panel.className = 'participantes-categoria';
-    panel.style.display = 'none';
-
-    boton.addEventListener('click', async () => {
-      const estabaAbierto = panel.style.display !== 'none';
-
-      document.querySelectorAll('.participantes-categoria').forEach(p => {
-        p.style.display = 'none';
-      });
-
-      document.querySelectorAll('.grupo-categoria').forEach(g => {
-        g.classList.remove('abierta');
-      });
-
-      if (!estabaAbierto) {
-        panel.style.display = 'flex';
-        grupo.classList.add('abierta');
-
-        await cargarParticipantes(
-          categoria.id,
-          categoria.alias_name,
-          panel
-        );
+    casilla.addEventListener('change', () => {
+      if (casilla.checked) {
+        participantesSeleccionados.add(participante.id);
+      } else {
+        participantesSeleccionados.delete(participante.id);
       }
     });
 
-    grupo.appendChild(boton);
-    grupo.appendChild(panel);
-    lista.appendChild(grupo);
+    const foto = document.createElement('img');
+    foto.src = participante.photo_url || '';
+    foto.alt = 'Foto de ' + participante.alias;
+
+    const nombre = document.createElement('span');
+    nombre.textContent = participante.alias;
+
+    fila.appendChild(casilla);
+    fila.appendChild(foto);
+    fila.appendChild(nombre);
+
+    lista.appendChild(fila);
   });
 }
   
