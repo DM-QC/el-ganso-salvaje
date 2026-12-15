@@ -405,6 +405,20 @@ supabaseClient
 </section>
 
 
+<section id="censo" class="pantalla">
+  <h2>Censo de Gansos</h2>
+
+  <div class="mensaje">
+    Partida seleccionada: <span id="numero-partida"></span>
+    <br>
+    Aquí prepararemos la lista de participantes.
+  </div>
+
+  <button class="volver" onclick="mostrar('preparar')">
+    ← VOLVER
+  </button>
+</section>
+  
 <section id="continuar" class="pantalla">
   <h2>Continuar partida</h2>
   <div class="mensaje">Todavía no hay ninguna partida guardada.</div>
@@ -425,16 +439,27 @@ supabaseClient
 </main>
 
 <script>
+
 function mostrar(nombre) {
   document.querySelectorAll('.pantalla').forEach(p => {
     p.classList.remove('activa');
   });
+
   document.getElementById(nombre).classList.add('activa');
+
+  if (nombre === 'censo' && partidaSeleccionada !== null) {
+    document.getElementById('numero-partida').textContent =
+      ['Práctica', 'Oficial', 'Revancha'][partidaSeleccionada - 1];
+  }
+
   window.scrollTo(0, 0);
 }
-  function elegirPartida(numero) {
-  console.log('Partida elegida:', numero);
-  alert('Has elegido la partida ' + numero);
+
+let partidaSeleccionada = null;
+
+function elegirPartida(numero) {
+  partidaSeleccionada = numero;
+  mostrar('censo');
 }
 </script>
 </body>
