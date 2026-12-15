@@ -680,6 +680,9 @@ supabaseClient
   </div>
 
   <div id="lista-participantes"></div>
+  <p id="contador-participantes" class="mensaje">
+    Participantes seleccionados: 0
+  </p>
 
   <button class="volver" onclick="mostrar('preparar')">
     ← VOLVER
@@ -1023,6 +1026,8 @@ function actualizarColorCategoria(idCategoria) {
     'resaltada',
     estaAbierta || haySeleccionados
   );
+  document.getElementById('contador-participantes').textContent =
+    'Participantes seleccionados: ' + participantesSeleccionados.size;
 }
   
 </script>
