@@ -786,6 +786,9 @@ async function cargarCategorias() {
 
       document.querySelectorAll('.participantes-categoria').forEach(p => {
         p.style.display = 'none';
+      
+        const idCategoria = p.dataset.categoria;
+        actualizarColorCategoria(idCategoria);
       });
 
       document.querySelectorAll('.grupo-categoria').forEach(g => {
@@ -1010,7 +1013,12 @@ function actualizarColorCategoria(idCategoria) {
     casilla => participantesSeleccionados.has(casilla.value)
   );
 
-  boton.classList.toggle('seleccionada', haySeleccionados);
+  const estaDesplegada = panel.style.display !== 'none';
+
+  boton.classList.toggle(
+    'seleccionada',
+    haySeleccionados || estaDesplegada
+  );
 }
   
 </script>
