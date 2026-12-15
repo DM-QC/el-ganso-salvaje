@@ -8,13 +8,18 @@
 <title>El Ganso Salvaje</title>
 
 <style>
+
 :root {
   --verde: #10251b;
   --verde2: #19432d;
   --oro: #e8bd61;
   --blanco: #fff9e9;
+  --rojo: #982b2b;
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
 
 html, body {
   margin: 0;
@@ -24,10 +29,10 @@ html, body {
 body {
   min-height: 100vh;
   min-height: 100svh;
+  padding: 12px;
   background: radial-gradient(ellipse at center, #245238, var(--verde) 78%);
   color: var(--blanco);
   font-family: Arial, Helvetica, sans-serif;
-  padding: 12px;
 }
 
 main {
@@ -42,11 +47,13 @@ main {
 
 .marco {
   width: 100%;
+  padding: 18px;
   border: 3px solid var(--oro);
   border-radius: 20px;
-  padding: 18px;
-  box-shadow: 0 0 0 4px #10251b, 0 0 0 6px #b58b3e;
+  box-shadow: 0 0 0 4px var(--verde), 0 0 0 6px #b58b3e;
 }
+
+/* PORTADA */
 
 .portada {
   display: grid;
@@ -77,20 +84,30 @@ main {
 }
 
 h1 {
+  margin: 5px 0 12px;
   color: var(--oro);
   font-family: Georgia, serif;
   font-size: clamp(36px, 5vw, 58px);
   line-height: 0.98;
-  margin: 5px 0 12px;
   text-shadow: 2px 3px #542e16;
 }
 
 .subtitulo {
+  margin: 10px 0 20px;
   font-family: Georgia, serif;
   font-style: italic;
   font-size: clamp(17px, 2.4vw, 23px);
-  margin: 10px 0 20px;
 }
+
+.pie {
+  margin: 20px 0 3px;
+  color: var(--oro);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+/* BOTONES: ESTILO COMÚN */
 
 button {
   display: block;
@@ -117,50 +134,115 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-.empezar { background: #176638; }
-.continuar { background: #174e78; }
-.resultados { background: #982b2b; }
-.volver { background: #41483f; }
-
-.pie {
-  color: var(--oro);
-  font-family: Georgia, serif;
-  font-size: 17px;
-  font-style: italic;
-  margin: 20px 0 3px;
+.empezar {
+  background: #176638;
 }
 
-.pantalla { display: none; }
-.pantalla.activa { display: block; }
+.continuar {
+  background: #174e78;
+}
 
-.mensaje {
-  background: var(--blanco);
-  color: #17251d;
-  border-radius: 14px;
-  padding: 12px;
-  margin: 22px auto;
-  max-width: 480px;
-  font-size: 21px;
-  line-height: 1.5;
-  font-weight: bold;
+.resultados {
+  background: var(--rojo);
+}
+
+.volver {
+  background: #41483f;
+}
+
+/* PANTALLAS */
+
+.pantalla {
+  display: none;
+}
+
+.pantalla.activa {
+  display: block;
+}
+
+.pantalla:not(#inicio) {
+  width: 100%;
+  text-align: center;
 }
 
 h2 {
+  margin: 8px 0 14px;
   color: var(--oro);
   font-family: Georgia, serif;
-  font-size: 32px;
+  font-size: clamp(25px, 4vw, 32px);
 }
 
-/* MÓVILES */
+/* CONTENIDO INTERIOR: ANCHO COMPARTIDO */
+
+:root {
+  --ancho-contenido: 70%;
+}
+
+.mensaje,
+.opciones-partida,
+.pantalla:not(#inicio) .volver {
+  width: var(--ancho-contenido);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mensaje {
+  padding: 12px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  background: var(--blanco);
+  color: #17251d;
+  border-radius: 14px;
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.4;
+  font-weight: bold;
+}
+
+.opciones-partida {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.opciones-partida button {
+  min-height: 52px;
+  margin: 0;
+  padding: 9px;
+  background: var(--verde2);
+  color: var(--oro);
+  border-width: 2px;
+  font-size: clamp(15px, 2vw, 19px);
+}
+
+.opciones-partida button:hover {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.pantalla:not(#inicio) .volver {
+  min-height: 52px;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-size: clamp(15px, 2vw, 19px);
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
 @media (max-width: 650px) {
-  body { padding: 8px; }
+  body {
+    padding: 8px;
+  }
 
   main {
     min-height: calc(100vh - 16px);
     min-height: calc(100svh - 16px);
   }
 
-  .marco { padding: 12px 10px; }
+  .marco {
+    padding: 12px 10px;
+  }
 
   .portada {
     grid-template-columns: 1fr;
@@ -172,17 +254,16 @@ h2 {
     height: clamp(115px, 25svh, 190px);
     max-width: 100%;
     max-height: 25svh;
-    object-fit: contain;
   }
 
   h1 {
-    font-size: clamp(34px, 9vw, 46px);
     margin: 2px 0 5px;
+    font-size: clamp(34px, 9vw, 46px);
   }
 
   .subtitulo {
-    font-size: 17px;
     margin: 5px 0 10px;
+    font-size: 17px;
   }
 
   button {
@@ -192,74 +273,43 @@ h2 {
   }
 
   .pie {
-    font-size: 15px;
     margin-top: 12px;
+    font-size: 15px;
+  }
+
+  :root {
+    --ancho-contenido: 90%;
+  }
+
+  .opciones-partida button,
+  .pantalla:not(#inicio) .volver {
+    min-height: 48px;
   }
 }
 
-/* PANTALLAS BAJAS */
+/* PANTALLAS DE POCA ALTURA */
+
 @media (max-height: 650px) {
-  .marco { padding: 8px; }
-  .mascota { max-height: 58vh; }
-  button { min-height: 52px; margin: 7px auto; }
-  .subtitulo { margin: 5px 0; }
-  .pie { margin-top: 8px; }
-}
+  .marco {
+    padding: 8px;
+  }
 
-/* BOTONES DE ELECCIÓN DE PARTIDA */
+  .mascota {
+    max-height: 58vh;
+  }
 
-.opciones-partida {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  width: 100%;
-  max-width: 320px;
-  margin: 10px auto;
-}
+  button {
+    min-height: 52px;
+    margin: 7px auto;
+  }
 
-.opciones-partida button {
-  background: var(--verde2);
-  color: var(--oro);
-  border: 2px solid var(--oro);
-  border-radius: 15px;
-  min-height: 48px;
-  margin: 0;
-  padding: 8px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 17px;
-  font-weight: 900;
-  box-shadow: 0 4px 0 #593d19;
-}
+  .subtitulo {
+    margin: 5px 0;
+  }
 
-.opciones-partida button:hover {
-  background: #982b2b;
-  color: var(--blanco);
-}
-
-/* PANTALLAS INTERIORES */
-
-.pantalla:not(#inicio) {
-  text-align: center;
-  width: 100%;
-}
-
-.pantalla:not(#inicio) h2 {
-  margin: 8px 0 14px;
-}
-
-.pantalla:not(#inicio) .mensaje {
-  margin: 12px auto;
-  max-width: 650px;
-  padding: 14px;
-  font-size: 18px;
-}
-
-.pantalla:not(#inicio) .volver {
-  width: 90%;
-  max-width: 320px;
-  min-height: 52px;
-  margin: 12px auto;
-  font-size: 18px;
+  .pie {
+    margin-top: 8px;
+  }
 }
   
 </style>
