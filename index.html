@@ -1261,6 +1261,163 @@ async function cargarParticipantes(idCategoria, nombreCategoria, lista) {
   });
 }
 
+
+async function guardarNuevoJugador() {
+  const campoAlias = document.getElementById('alias-nuevo-jugador');
+  const campoCategoria = document.getElementById('categoria-nuevo-jugador');
+  const campoFoto = document.getElementById('foto-nuevo-jugador');
+  const mensajeError = document.getElementById('error-nuevo-jugador');
+  const vistaFoto = document.getElementById('vista-foto-nuevo-jugador');
+  const botonGuardar = document.querySelector(
+    '#nuevo-jugador button.empezar'
+  );
+
+  const alias = campoAlias.value.trim();
+  const idCategoria = campoCategoria.value;
+  const categoria = campoCategoria.options[
+    campoCategoria.selectedIndex
+  ]?.textContent.trim();
+
+  const archivo = campoFoto.files[0];
+
+  mensajeError.textContent = '';
+
+  if (!alias) {
+    mensajeError.textContent = 'Escribe el nombre o alias del jugador.';
+    return;
+  }
+
+  if (!idCategoria) {
+    mensajeError.textContent = 'Selecciona una categoría.';
+    return;
+  }
+
+  botonGuardar.disabled = true;
+  botonGuardar.textContent = 'GUARDANDO...';
+
+  let archivoSubido = null;
+
+  try {
+    let photoUrl = null;
+
+    if (categoria === 'Huevo') {
+      const resultadoFoto = supabaseClient.storage
+        .from('fotos-gansos')
+        .getPublicUrl('Huevo.png');
+
+      photoUrl = resultadoFoto.data.publicUrl;
+
+    } else if (archivo) {
+      const extension = archivo.name.split('.').pop().toLowerCase();
+
+      const { data: archivos, error: errorLista } =
+        await supabaseClient.storage
+          .from('fotos-gansos')
+          .list('', { limit: 1000 });
+
+      if (errorLista) {
+        throw errorLista;
+      }
+
+      const prefijo = categoria + '_';
+      let numeroMayor = 0;
+
+      archivos.forEach(elemento => {
+        const coincidencia = elemento.name.match(
+          new RegExp(
+            '^' + prefijo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
+            '(\\d+)\\.[^.]+$'
+          )
+        );
+
+        if (coincidencia) {
+          numeroMayor = Math.max(
+            numeroMayor,
+            Number(coincidencia[1])
+          );
+        }
+      });
+
+      const siguienteNumero = String(numeroMayor + 1).padStart(4, '0');
+      const nombreArchivo =
+        categoria + '_' + siguienteNumero + '.' + extension;
+
+      const { error: errorSubida } = await supabaseClient.storage
+        .from('fotos-gansos')
+        .upload(nombreArchivo, archivo, {
+          contentType: archivo.type,
+          upsert: false
+        });
+
+      if (errorSubida) {
+        throw errorSubida;
+      }
+
+      archivoSubido = nombreArchivo;
+
+      const resultadoFoto = supabaseClient.storage
+        .from('fotos-gansos')
+        .getPublicUrl(nombreArchivo);
+
+      photoUrl = resultadoFoto.data.publicUrl;
+    }
+
+    const { data: nuevoJugador, error: errorInsercion } =
+      await supabaseClient
+        .from('players')
+        .insert({
+          alias: alias,
+          alias_catalog_id: idCategoria,
+          photo_url: photoUrl
+        })
+        .select('id')
+        .single();
+
+    if (errorInsercion) {
+      throw errorInsercion;
+    }
+
+    // Si estamos preparando una partida, el nuevo jugador
+    // queda seleccionado automáticamente en el censo.
+    if (partidaSeleccionada !== null) {
+      participantesSeleccionados.add(nuevoJugador.id);
+    }
+
+    campoAlias.value = '';
+    campoCategoria.value = '';
+    campoFoto.value = '';
+
+    vistaFoto.src = '';
+    vistaFoto.style.display = 'none';
+
+    document.getElementById('zona-foto-nuevo-jugador').style.display = 'block';
+
+    alert('¡Jugador guardado correctamente!');
+
+    mostrar('censo');
+
+  } catch (error) {
+    console.error('Error al guardar el jugador:', error);
+
+    if (archivoSubido) {
+      const { error: errorLimpieza } = await supabaseClient.storage
+        .from('fotos-gansos')
+        .remove([archivoSubido]);
+
+      if (errorLimpieza) {
+        console.error('No se pudo limpiar la foto:', errorLimpieza);
+      }
+    }
+
+    mensajeError.textContent =
+      'No se ha podido guardar el jugador. Revisa los datos e inténtalo de nuevo.';
+
+  } finally {
+    botonGuardar.disabled = false;
+    botonGuardar.textContent = 'GUARDAR JUGADOR';
+  }
+}
+
 function actualizarColorCategoria(idCategoria) {
   const panel = document.querySelector(
     `.participantes-categoria[data-categoria="${idCategoria}"]`
@@ -1284,6 +1441,7 @@ function actualizarColorCategoria(idCategoria) {
     'resaltada',
     estaAbierta || haySeleccionados
   );
+
   document.getElementById('contador-participantes').textContent =
     'Participantes seleccionados: ' + participantesSeleccionados.size;
 }
