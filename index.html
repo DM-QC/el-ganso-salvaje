@@ -210,24 +210,24 @@ h2 {
 .opciones-partida {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
   width: 100%;
-  max-width: 380px;
-  margin: 14px auto;
+  max-width: 320px;
+  margin: 10px auto;
 }
 
 .opciones-partida button {
   background: var(--verde2);
   color: var(--oro);
   border: 2px solid var(--oro);
-  border-radius: 12px;
-  min-height: 52px;
+  border-radius: 15px;
+  min-height: 48px;
   margin: 0;
-  padding: 10px;
-  font-family: Georgia, serif;
+  padding: 8px;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 17px;
-  font-weight: bold;
-  box-shadow: 0 3px 0 #593d19;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #593d19;
 }
 
 .opciones-partida button:hover {
@@ -254,10 +254,10 @@ h2 {
 }
 
 .pantalla:not(#inicio) .volver {
-  max-width: 380px;
-  min-height: 48px;
-  margin: 12px auto 4px;
-  font-size: 17px;
+  width: 100%;
+  min-height: 66px;
+  margin: 12px auto;
+  font-size: clamp(19px, 2.5vw, 24px);
 }
   
 </style>
