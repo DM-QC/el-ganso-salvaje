@@ -411,27 +411,31 @@ h2 {
 
 #lista-categorias {
   width: var(--ancho-contenido);
-  margin: 18px auto;
+  margin: 12px auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 6px;
 }
 
 .boton-categoria {
-  min-height: 48px;
-  padding: 10px;
-  border: 2px solid #c5a45b;
-  border-radius: 10px;
-  background: #183c2b;
-  color: #fffdf5;
-  font-size: 15px;
-  font-weight: bold;
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 8px 5px;
+  border: 2px solid var(--oro);
+  border-radius: 12px;
+  background: var(--verde2);
+  color: var(--oro);
+  font-size: clamp(17px, 2vw, 19px);
+  font-weight: 900;
+  line-height: 1.15;
   cursor: pointer;
 }
 
 .boton-categoria:hover {
-  background: #b28b36;
-  color: #183c2b;
+  background: var(--rojo);
+  color: var(--blanco);
 }
 
 /* LISTA DE PARTICIPANTES DE UNA CATEGORÍA */
@@ -439,11 +443,69 @@ h2 {
 #lista-participantes {
   width: var(--ancho-contenido);
   max-height: 45vh;
-  margin: 18px auto;
+  margin: 12px auto;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+}
+
+.fila-participante {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--oro);
+  border-radius: 10px;
+  background: var(--blanco);
+  color: var(--verde);
+  font-size: 18px;
+  text-align: left;
+}
+
+.fila-participante input {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  accent-color: #b28b36;
+}
+
+.fila-participante img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.fila-participante span {
+  font-weight: bold;
+}
+
+/* AJUSTES PARA MÓVILES */
+
+@media (max-width: 650px) {
+  #lista-categorias {
+    width: var(--ancho-contenido);
+    gap: 6px;
+    margin: 10px auto;
+  }
+
+  .boton-categoria {
+    min-height: 52px;
+    padding: 7px 4px;
+    font-size: clamp(17px, 4.5vw, 20px);
+  }
+
+  #lista-participantes {
+    max-height: 48vh;
+    margin: 10px auto;
+    gap: 7px;
+  }
+
+  .fila-participante {
+    font-size: 18px;
+  }
 }
   
 </style>
