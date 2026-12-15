@@ -539,6 +539,80 @@ h2 {
   padding: 8px 5px;
   font-size: clamp(13px, 2vw, 17px);
 }
+
+/* CABECERA DEL CENSO */
+
+.cabecera-censo {
+  width: var(--ancho-contenido);
+  margin: 10px auto 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.info-censo {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.nombre-partida {
+  color: var(--rojo);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.instruccion-censo {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.contador-censo {
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--oro);
+  border-radius: 10px;
+  color: var(--oro);
+  font-size: 15px;
+  font-weight: 900;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .cabecera-censo {
+    gap: 7px;
+  }
+
+  .info-censo {
+    font-size: 14px;
+  }
+
+  .instruccion-censo {
+    font-size: 12px;
+  }
+
+  .contador-censo {
+    padding: 7px;
+    font-size: 12px;
+  }
+}
+
+/* BOTONES AZULES DEL CENSO */
+
+.botones-censo button {
+  background: #174e78;
+  border: 2px solid #c5a45b;
+  color: white;
+}
+
+.botones-censo button:hover {
+  background: #20618f;
+  border-color: white;
+}
   
 </style>
 
@@ -701,16 +775,21 @@ supabaseClient
 <section id="censo" class="pantalla">
   <h2>Censo de Gansos</h2>
 
-<div class="mensaje mensaje-censo">
-  <span>
-    Partida: <span id="numero-partida"></span>
-    <br>
-    Elige una categoría para localizar participantes.
-  </span>
+<div class="cabecera-censo">
+  <div class="info-censo">
+    <div>
+      PARTIDA:
+      <span id="numero-partida" class="nombre-partida"></span>
+    </div>
+    <div class="instruccion-censo">
+      Elige una categoría para localizar participantes.
+    </div>
+  </div>
 
-  <span id="contador-participantes">
-    Seleccionados: 0
-  </span>
+  <div id="contador-participantes" class="contador-censo">
+    SELECCIONADOS: 0
+  </div>
+</div>
 </div>
 
   <div id="lista-categorias">
