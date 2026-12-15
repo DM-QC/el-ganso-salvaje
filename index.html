@@ -344,7 +344,27 @@ supabaseClient
 <main>
 <div class="marco">
 
-<section id="inicio" class="pantalla activa">
+<section id="acceso" class="pantalla activa">
+  <h2>Acceso del organizador</h2>
+  <div class="mensaje">
+    Introduce tu correo y contraseña para entrar.
+  </div>
+
+  <div class="campos-acceso">
+    <input type="email" id="correo-organizador"
+           placeholder="Correo electrónico">
+    <input type="password" id="clave-organizador"
+           placeholder="Contraseña">
+  </div>
+
+  <button class="empezar" onclick="iniciarSesion()">
+    ENTRAR
+  </button>
+
+  <p id="error-acceso"></p>
+</section>
+  
+<section id="inicio" class="pantalla">
   <div class="portada">
 
     <div class="ilustracion">
