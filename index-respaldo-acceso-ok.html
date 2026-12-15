@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251b">
+<title>El Ganso Salvaje</title>
+
+<style>
+
+:root {
+  --verde: #10251b;
+  --verde2: #19432d;
+  --oro: #e8bd61;
+  --blanco: #fff9e9;
+  --rojo: #982b2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 12px;
+  background: radial-gradient(ellipse at center, #245238, var(--verde) 78%);
+  color: var(--blanco);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 1050px;
+  min-height: calc(100vh - 24px);
+  min-height: calc(100svh - 24px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+}
+
+.marco {
+  width: 100%;
+  padding: 18px;
+  border: 3px solid var(--oro);
+  border-radius: 20px;
+  box-shadow: 0 0 0 4px var(--verde), 0 0 0 6px #b58b3e;
+}
+
+/* PORTADA */
+
+.portada {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.ilustracion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.mascota {
+  display: block;
+  width: 100%;
+  max-width: 390px;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.contenido {
+  min-width: 0;
+  text-align: center;
+}
+
+h1 {
+  margin: 5px 0 12px;
+  color: var(--oro);
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 0.98;
+  text-shadow: 2px 3px #542e16;
+}
+
+.subtitulo {
+  margin: 10px 0 20px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(17px, 2.4vw, 23px);
+}
+
+.pie {
+  margin: 20px 0 3px;
+  color: var(--oro);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+/* BOTONES: ESTILO COMÚN */
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 66px;
+  margin: 12px auto;
+  padding: 13px 10px;
+  border: 3px solid var(--oro);
+  border-radius: 15px;
+  color: white;
+  font-size: clamp(19px, 2.5vw, 24px);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #593d19;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #593d19;
+}
+
+button:focus-visible {
+  outline: 5px solid white;
+  outline-offset: 4px;
+}
+
+.empezar {
+  background: #176638;
+}
+
+.continuar {
+  background: #174e78;
+}
+
+.resultados {
+  background: var(--rojo);
+}
+
+.volver {
+  background: #41483f;
+}
+
+/* PANTALLAS */
+
+.pantalla {
+  display: none;
+}
+
+.pantalla.activa {
+  display: block;
+}
+
+.pantalla:not(#inicio) {
+  width: 100%;
+  text-align: center;
+}
+
+h2 {
+  margin: 8px 0 14px;
+  color: var(--oro);
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 32px);
+}
+
+/* CONTENIDO INTERIOR: ANCHO COMPARTIDO */
+
+:root {
+  --ancho-contenido: 70%;
+}
+
+.mensaje,
+.opciones-partida,
+.pantalla:not(#inicio) .volver {
+  width: var(--ancho-contenido);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mensaje {
+  padding: 12px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  background: var(--blanco);
+  color: #17251d;
+  border-radius: 14px;
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.4;
+  font-weight: bold;
+}
+
+.opciones-partida {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.opciones-partida button {
+  min-height: 52px;
+  margin: 0;
+  padding: 9px;
+  background: var(--verde2);
+  color: var(--oro);
+  border-width: 2px;
+  font-size: clamp(15px, 2vw, 19px);
+}
+
+.opciones-partida button:hover {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.pantalla:not(#inicio) .volver {
+  min-height: 52px;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-size: clamp(15px, 2vw, 19px);
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 650px) {
+  body {
+    padding: 8px;
+  }
+
+  main {
+    min-height: calc(100vh - 16px);
+    min-height: calc(100svh - 16px);
+  }
+
+  .marco {
+    padding: 12px 10px;
+  }
+
+  .portada {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .mascota {
+    width: auto;
+    height: clamp(115px, 25svh, 190px);
+    max-width: 100%;
+    max-height: 25svh;
+  }
+
+  h1 {
+    margin: 2px 0 5px;
+    font-size: clamp(34px, 9vw, 46px);
+  }
+
+  .subtitulo {
+    margin: 5px 0 10px;
+    font-size: 17px;
+  }
+
+  button {
+    min-height: 62px;
+    margin: 9px auto;
+    font-size: clamp(18px, 5vw, 22px);
+  }
+
+  .pie {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  :root {
+    --ancho-contenido: 90%;
+  }
+
+  .opciones-partida button,
+  .pantalla:not(#inicio) .volver {
+    min-height: 48px;
+  }
+}
+
+/* PANTALLAS DE POCA ALTURA */
+
+@media (max-height: 650px) {
+  .marco {
+    padding: 8px;
+  }
+
+  .mascota {
+    max-height: 58vh;
+  }
+
+  button {
+    min-height: 52px;
+    margin: 7px auto;
+  }
+
+  .subtitulo {
+    margin: 5px 0;
+  }
+
+  .pie {
+    margin-top: 8px;
+  }
+}
+
+/* CAMPOS DE ACCESO DEL ORGANIZADOR */
+
+.campos-acceso {
+  width: var(--ancho-contenido, 90%);
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.campos-acceso input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 16px;
+  font-size: 18px;
+  border: 2px solid #c5a45b;
+  border-radius: 10px;
+  background: #fffdf5;
+  color: #183c2b;
+}
+
+/* BOTONES DE ACCESO Y PANTALLAS INTERIORES */
+
+.pantalla:not(#inicio) > button,
+.pantalla:not(#inicio) .campos-acceso + button {
+  width: var(--ancho-contenido);
+  min-height: 52px;
+  margin: 12px auto;
+  padding: 9px;
+  font-size: clamp(15px, 2vw, 19px);
+}
+
+@media (max-width: 650px) {
+  .pantalla:not(#inicio) > button,
+  .pantalla:not(#inicio) .campos-acceso + button {
+    min-height: 48px;
+  }
+}
+
+/* BOTÓN CERRAR SESIÓN */
+
+.contenido button.volver {
+  width: var(--ancho-contenido);
+  min-height: 48px;
+  margin: 12px auto;
+  padding: 9px;
+  font-size: clamp(15px, 2vw, 19px);
+}
+  
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://qmygeitcvkgfpfzjeeym.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_-7rGzjhLOe8wpVMJNMW71w_xmuOgRsM';
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+  
+supabaseClient
+  .from('game_results')
+  .select('*')
+  .limit(1)
+  .then(({ data, error }) => {
+    if (error) {
+      console.error('Error de conexión:', error.message);
+    } else {
+      console.log('¡Conexión con Supabase correcta!', data);
+    }
+  });
+  
+</script>
+  
+</head>
+
+<body>
+<main>
+<div class="marco">
+
+<section id="acceso" class="pantalla activa">
+  <h2>Acceso del organizador</h2>
+  <div class="mensaje">
+    Introduce tu correo y contraseña para entrar.
+  </div>
+
+  <div class="campos-acceso">
+    <input type="email" id="correo-organizador"
+           placeholder="Correo electrónico">
+    <input type="password" id="clave-organizador"
+           placeholder="Contraseña">
+  </div>
+
+  <button class="empezar" onclick="iniciarSesion()">
+    ENTRAR
+  </button>
+  
+  <button class="volver" onclick="recuperarContrasena()">
+    RECUPERAR CONTRASEÑA
+  </button>
+  
+  <p id="error-acceso"></p>
+</section>
+
+<section id="nueva-clave" class="pantalla">
+  <h2>Nueva contraseña</h2>
+
+  <div class="mensaje">
+    Introduce tu nueva contraseña para recuperar el acceso.
+  </div>
+
+  <div class="campos-acceso">
+    <input
+      type="password"
+      id="nueva-contrasena"
+      placeholder="Nueva contraseña"
+    >
+
+    <input
+      type="password"
+      id="confirmar-contrasena"
+      placeholder="Repite la contraseña"
+    >
+  </div>
+
+  <button class="empezar" onclick="guardarNuevaContrasena()">
+    GUARDAR CONTRASEÑA
+  </button>
+
+  <p id="error-nueva-clave"></p>
+
+<button
+  id="volver-acceso"
+  class="volver"
+  style="display:none"
+  onclick="volverAlAcceso()">
+  VOLVER AL ACCESO
+</button>
+  
+</section>
+  
+<section id="inicio" class="pantalla">
+  <div class="portada">
+
+    <div class="ilustracion">
+      <img class="mascota"
+           src="ganso-mascota.png"
+           alt="El Ganso Salvaje, nuestra mascota navideña">
+    </div>
+
+    <div class="contenido">
+      <h1>EL GANSO<br>SALVAJE</h1>
+      <p class="subtitulo">¡Que empiece el intercambio!</p>
+
+      <button class="empezar" onclick="mostrar('preparar')">
+        ▶ EMPEZAR PARTIDA
+      </button>
+
+      <button class="continuar" onclick="mostrar('continuar')">
+        ↻ CONTINUAR PARTIDA
+      </button>
+
+      <button class="resultados" onclick="mostrar('resultados')">
+        🏆 RESULTADOS
+      </button>
+
+      <button class="volver" onclick="cerrarSesion()">
+        CERRAR SESIÓN
+      </button>
+
+      <p class="pie">Elegante por fuera, salvaje por dentro.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="preparar" class="pantalla">
+  <h2>¡A preparar la partida!</h2>
+
+  <div class="mensaje">
+    Elige qué partida vamos a jugar.
+    <br>
+    ¡Que nadie esconda su ganso!
+  </div>
+
+  <div class="opciones-partida">
+    <button onclick="elegirPartida(1)">
+      PARTIDA 1 · PRÁCTICA
+    </button>
+
+    <button onclick="elegirPartida(2)">
+      PARTIDA 2 · OFICIAL
+    </button>
+
+    <button onclick="elegirPartida(3)">
+      PARTIDA 3 · REVANCHA
+    </button>
+  </div>
+
+  <button class="volver" onclick="mostrar('inicio')">
+    ← VOLVER AL INICIO
+  </button>
+</section>
+
+
+<section id="censo" class="pantalla">
+  <h2>Censo de Gansos</h2>
+
+  <div class="mensaje">
+    Partida seleccionada: <span id="numero-partida"></span>
+    <br>
+    Aquí prepararemos la lista de participantes.
+  </div>
+
+  <button class="volver" onclick="mostrar('preparar')">
+    ← VOLVER
+  </button>
+</section>
+  
+<section id="continuar" class="pantalla">
+  <h2>Continuar partida</h2>
+  <div class="mensaje">Todavía no hay ninguna partida guardada.</div>
+  <button class="volver" onclick="mostrar('inicio')">
+    ← VOLVER AL INICIO
+  </button>
+</section>
+
+<section id="resultados" class="pantalla">
+  <h2>Resultados</h2>
+  <div class="mensaje">Todavía no hay resultados. ¡Primero tendremos que jugar!</div>
+  <button class="volver" onclick="mostrar('inicio')">
+    ← VOLVER AL INICIO
+  </button>
+</section>
+
+</div>
+</main>
+
+<script>
+
+function mostrar(nombre) {
+  document.querySelectorAll('.pantalla').forEach(p => {
+    p.classList.remove('activa');
+  });
+
+  document.getElementById(nombre).classList.add('activa');
+
+  if (nombre === 'censo' && partidaSeleccionada !== null) {
+    document.getElementById('numero-partida').textContent =
+      ['Práctica', 'Oficial', 'Revancha'][partidaSeleccionada - 1];
+  }
+
+  window.scrollTo(0, 0);
+}
+
+let partidaSeleccionada = null;
+
+function elegirPartida(numero) {
+  partidaSeleccionada = numero;
+  mostrar('censo');
+}
+
+async function iniciarSesion() {
+  const correo = document.getElementById('correo-organizador').value.trim();
+  const clave = document.getElementById('clave-organizador').value;
+  const mensaje = document.getElementById('error-acceso');
+
+  mensaje.textContent = '';
+
+  if (!correo || !clave) {
+    mensaje.textContent = 'Introduce tu correo y contraseña.';
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: correo,
+    password: clave
+  });
+
+  if (error) {
+    mensaje.textContent = 'No se ha podido iniciar sesión. Comprueba tus datos.';
+    return;
+  }
+
+  const { data: organizador, error: errorOrganizador } = await supabaseClient
+    .from('organizers')
+    .select('user_id')
+    .eq('user_id', data.user.id)
+    .maybeSingle();
+
+  if (errorOrganizador || !organizador) {
+    await supabaseClient.auth.signOut();
+    mensaje.textContent = 'Esta cuenta no está autorizada como organizador.';
+    return;
+  }
+
+  document.getElementById('clave-organizador').value = '';
+  mostrar('inicio');
+}
+
+async function recuperarContrasena() {
+  const correo = document.getElementById('correo-organizador').value.trim();
+  const mensaje = document.getElementById('error-acceso');
+
+  mensaje.textContent = '';
+
+  if (!correo) {
+    mensaje.textContent = 'Escribe primero tu correo electrónico.';
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(
+    correo,
+    {
+      redirectTo: 'https://dm-qc.github.io/el-ganso-salvaje/'
+    }
+  );
+
+  if (error) {
+    mensaje.textContent = 'No se ha podido enviar el correo. Inténtalo de nuevo.';
+    return;
+  }
+
+  mensaje.textContent = 'Si el correo está registrado, recibirás instrucciones para recuperar tu contraseña.';
+}
+
+async function guardarNuevaContrasena() {
+  const clave = document.getElementById('nueva-contrasena').value;
+  const confirmar = document.getElementById('confirmar-contrasena').value;
+  const mensaje = document.getElementById('error-nueva-clave');
+
+  mensaje.textContent = '';
+
+  if (clave.length < 8) {
+    mensaje.textContent = 'La contraseña debe tener al menos 8 caracteres.';
+    return;
+  }
+
+  if (clave !== confirmar) {
+    mensaje.textContent = 'Las contraseñas no coinciden.';
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: clave
+  });
+
+  if (error) {
+    mensaje.textContent = 'No se ha podido cambiar la contraseña. Solicita un nuevo enlace.';
+    return;
+  }
+
+  document.getElementById('nueva-contrasena').value = '';
+  document.getElementById('confirmar-contrasena').value = '';
+
+  mensaje.textContent = '¡Contraseña actualizada! Ya puedes entrar.';
+
+  await supabaseClient.auth.signOut();
+document.getElementById('volver-acceso').style.display = 'block';
+}
+
+supabaseClient.auth.onAuthStateChange((evento) => {
+  if (evento === 'PASSWORD_RECOVERY') {
+    mostrar('nueva-clave');
+  }
+});
+
+function volverAlAcceso() {
+  document.getElementById('error-acceso').textContent = '';
+  document.getElementById('correo-organizador').value = '';
+  document.getElementById('clave-organizador').value = '';
+
+  document.getElementById('volver-acceso').style.display = 'none';
+
+  mostrar('acceso');
+}
+
+async function cerrarSesion() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert('No se ha podido cerrar la sesión. Inténtalo de nuevo.');
+    return;
+  }
+
+  mostrar('acceso');
+}
+  
+</script>
+</body>
+</html>
