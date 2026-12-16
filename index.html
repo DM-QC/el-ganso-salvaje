@@ -1762,56 +1762,110 @@ async function elegirPartida(numero) {
   mostrar('censo');
 }
 
-function confirmarParticipantes() {
+
+async function confirmarParticipantes() {
   const total = participantesSeleccionados.size;
 
   if (total < 4) {
-    alert(
-      '¡Todavía faltan participantes! Necesitas al menos 4 y has seleccionado ' +
-      total + '.'
-    );
+    alert('¡Todavía faltan participantes! Necesitas al menos 4 y has seleccionado ' + total + '.');
     return;
   }
 
+  if (!partidaActualId) {
+    alert('No se ha podido identificar la partida.');
+    return;
+  }
+
+  // Comprobar que la partida sigue en preparación.
+  const { data: partida, error: errorPartida } = await supabaseClient
+    .from('games')
+    .select('status')
+    .eq('id', partidaActualId)
+    .single();
+
+  if (errorPartida || !partida) {
+    console.error('Error al comprobar la partida:', errorPartida);
+    alert('No se ha podido comprobar el estado de la partida.');
+    return;
+  }
+
+  if (partida.status !== 'pending') {
+    alert('Esta partida ya no está en preparación y no se pueden modificar sus participantes desde el Censo.');
+    return;
+  }
+
+  // Recuperar los participantes que ya están guardados.
+  const { data: guardados, error: errorGuardados } = await supabaseClient
+    .from('game_players')
+    .select('player_id')
+    .eq('game_id', partidaActualId);
+
+  if (errorGuardados) {
+    console.error('Error al recuperar participantes:', errorGuardados);
+    alert('No se han podido recuperar los participantes guardados.');
+    return;
+  }
+
+  const seleccionados = Array.from(participantesSeleccionados);
+  const idsGuardados = new Set(guardados.map(j => j.player_id));
+
+  // Identificar los participantes nuevos.
+  const nuevosIds = seleccionados.filter(id => !idsGuardados.has(id));
+
+  // Recuperar sus datos actuales del Censo.
+  if (nuevosIds.length > 0) {
+    const { data: jugadores, error: errorJugadores } = await supabaseClient
+      .from('players')
+      .select('id, club_rank, feathers, rank_level, rank_symbol')
+      .in('id', nuevosIds);
+
+    if (errorJugadores) {
+      console.error('Error al consultar jugadores:', errorJugadores);
+      alert('No se han podido consultar los datos de los participantes.');
+      return;
+    }
+
+    const nuevosRegistros = jugadores.map(jugador => ({
+      game_id: partidaActualId,
+      player_id: jugador.id,
+      club_rank: jugador.club_rank,
+      feathers: jugador.feathers,
+      rank_level: jugador.rank_level,
+      rank_symbol: jugador.rank_symbol
+    }));
+
+    const { error: errorInsertar } = await supabaseClient
+      .from('game_players')
+      .insert(nuevosRegistros);
+
+    if (errorInsertar) {
+      console.error('Error al guardar participantes:', errorInsertar);
+      alert('No se han podido guardar los nuevos participantes.');
+      return;
+    }
+  }
+
+  // Retirar de esta partida los participantes desmarcados.
+  const retirados = guardados
+    .map(j => j.player_id)
+    .filter(id => !participantesSeleccionados.has(id));
+
+  for (const id of retirados) {
+    const { error: errorEliminar } = await supabaseClient
+      .from('game_players')
+      .delete()
+      .eq('game_id', partidaActualId)
+      .eq('player_id', id);
+
+    if (errorEliminar) {
+      console.error('Error al retirar participante:', errorEliminar);
+      alert('Ha habido un problema al retirar un participante. Revisa el Censo antes de continuar.');
+      return;
+    }
+  }
+
+  console.log('Participantes guardados correctamente.');
   mostrar('regalos');
-}
-
-async function iniciarSesion() {
-  const correo = document.getElementById('correo-organizador').value.trim();
-  const clave = document.getElementById('clave-organizador').value;
-  const mensaje = document.getElementById('error-acceso');
-
-  mensaje.textContent = '';
-
-  if (!correo || !clave) {
-    mensaje.textContent = 'Introduce tu correo y contraseña.';
-    return;
-  }
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: correo,
-    password: clave
-  });
-
-  if (error) {
-    mensaje.textContent = 'No se ha podido iniciar sesión. Comprueba tus datos.';
-    return;
-  }
-
-  const { data: organizador, error: errorOrganizador } = await supabaseClient
-    .from('organizers')
-    .select('user_id')
-    .eq('user_id', data.user.id)
-    .maybeSingle();
-
-  if (errorOrganizador || !organizador) {
-    await supabaseClient.auth.signOut();
-    mensaje.textContent = 'Esta cuenta no está autorizada como organizador.';
-    return;
-  }
-
-  document.getElementById('clave-organizador').value = '';
-  mostrar('inicio');
 }
 
 async function recuperarContrasena() {
