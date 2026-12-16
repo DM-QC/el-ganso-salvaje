@@ -1706,8 +1706,41 @@ async function cargarCategorias() {
   });
 }
   
-function elegirPartida(numero) {
+async function elegirPartida(numero) {
   partidaSeleccionada = numero;
+
+  const { data, error } = await supabaseClient
+    .from('games')
+    .upsert(
+      {
+        game_number: numero
+      },
+      {
+        onConflict: 'game_number',
+        ignoreDuplicates: true
+      }
+    );
+
+  if (error) {
+    console.error('Error al recuperar la partida:', error.message);
+    alert('No se ha podido abrir la partida. Inténtalo de nuevo.');
+    return;
+  }
+
+  const { data: partida, error: errorPartida } = await supabaseClient
+    .from('games')
+    .select('id, game_number, status')
+    .eq('game_number', numero)
+    .single();
+
+  if (errorPartida) {
+    console.error('Error al consultar la partida:', errorPartida.message);
+    alert('No se ha podido recuperar la partida.');
+    return;
+  }
+
+  console.log('Partida recuperada correctamente:', partida);
+
   mostrar('censo');
 }
 
@@ -1915,7 +1948,6 @@ async function cargarParticipantes(idCategoria, nombreCategoria, lista) {
     lista.appendChild(fila);
   });
 }
-
 
 async function guardarNuevoJugador() {
   const campoAlias = document.getElementById('alias-nuevo-jugador');
