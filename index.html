@@ -1762,7 +1762,6 @@ async function elegirPartida(numero) {
   mostrar('censo');
 }
 
-
 async function confirmarParticipantes() {
   const total = participantesSeleccionados.size;
 
@@ -1866,6 +1865,44 @@ async function confirmarParticipantes() {
 
   console.log('Participantes guardados correctamente.');
   mostrar('regalos');
+}
+
+async function iniciarSesion() {
+  const correo = document.getElementById('correo-organizador').value.trim();
+  const clave = document.getElementById('clave-organizador').value;
+  const mensaje = document.getElementById('error-acceso');
+
+  mensaje.textContent = '';
+
+  if (!correo || !clave) {
+    mensaje.textContent = 'Introduce tu correo y contraseña.';
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: correo,
+    password: clave
+  });
+
+  if (error) {
+    mensaje.textContent = 'No se ha podido iniciar sesión. Comprueba tus datos.';
+    return;
+  }
+
+  const { data: organizador, error: errorOrganizador } = await supabaseClient
+    .from('organizers')
+    .select('user_id')
+    .eq('user_id', data.user.id)
+    .maybeSingle();
+
+  if (errorOrganizador || !organizador) {
+    await supabaseClient.auth.signOut();
+    mensaje.textContent = 'Esta cuenta no está autorizada como organizador.';
+    return;
+  }
+
+  document.getElementById('clave-organizador').value = '';
+  mostrar('inicio');
 }
 
 async function recuperarContrasena() {
