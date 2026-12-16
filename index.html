@@ -972,9 +972,39 @@ supabaseClient
       placeholder="Nombre o alias del jugador"
     >
 
-    <select id="categoria-nuevo-jugador" required>
-      <option value="">Selecciona su categoría</option>
+<select id="categoria-nuevo-jugador" required>
+  <option value="">Selecciona su categoría</option>
+</select>
+
+<div class="fila-datos-jugador">
+
+  <div>
+    <label for="plumas-nuevo-jugador">Plumas</label>
+    <input
+      type="number"
+      id="plumas-nuevo-jugador"
+      placeholder="Plumas"
+      step="0.01"
+      min="0"
+    >
+  </div>
+
+  <div>
+    <label for="rango-nuevo-jugador">Rango</label>
+    <select id="rango-nuevo-jugador" required>
+      <option value="">Rango</option>
+      <option value="Demente">🧿 Demente</option>
+      <option value="Sabio">🦉 Sabio</option>
+      <option value="Juez">📜 Juez</option>
+      <option value="Soldado">✊ Soldado</option>
+      <option value="Amante">💖 Amante</option>
+      <option value="Colegial">📚 Colegial</option>
+      <option value="Infante">🐣 Infante</option>
+      <option value="Huevo">🥚 Huevo</option>
     </select>
+  </div>
+
+</div>
 
     <div id="zona-foto-nuevo-jugador">
       <label for="foto-nuevo-jugador">
@@ -1003,7 +1033,6 @@ supabaseClient
 
   <p id="error-nuevo-jugador"></p>
 </section>
-
 
 <section id="editar-jugador" class="pantalla">
   <h2>Editar jugador</h2>
@@ -1887,10 +1916,13 @@ async function cargarParticipantes(idCategoria, nombreCategoria, lista) {
   });
 }
 
+
 async function guardarNuevoJugador() {
   const campoAlias = document.getElementById('alias-nuevo-jugador');
   const campoCategoria = document.getElementById('categoria-nuevo-jugador');
   const campoFoto = document.getElementById('foto-nuevo-jugador');
+  const campoPlumas = document.getElementById('plumas-nuevo-jugador');
+  const campoRango = document.getElementById('rango-nuevo-jugador');
   const mensajeError = document.getElementById('error-nuevo-jugador');
   const vistaFoto = document.getElementById('vista-foto-nuevo-jugador');
   const botonGuardar = document.querySelector(
@@ -1904,6 +1936,21 @@ async function guardarNuevoJugador() {
   ]?.textContent.trim();
 
   const archivo = campoFoto.files[0];
+  const plumas = campoPlumas.value;
+  const rango = campoRango.value;
+
+  const rangos = {
+    'Demente': { nivel: 8, simbolo: '🧿' },
+    'Sabio': { nivel: 7, simbolo: '🦉' },
+    'Juez': { nivel: 6, simbolo: '📜' },
+    'Soldado': { nivel: 5, simbolo: '✊' },
+    'Amante': { nivel: 4, simbolo: '💖' },
+    'Colegial': { nivel: 3, simbolo: '📚' },
+    'Infante': { nivel: 2, simbolo: '🐣' },
+    'Huevo': { nivel: 1, simbolo: '🥚' }
+  };
+
+  const datosRango = rangos[rango];
 
   mensajeError.textContent = '';
 
@@ -1914,6 +1961,11 @@ async function guardarNuevoJugador() {
 
   if (!idCategoria) {
     mensajeError.textContent = 'Selecciona una categoría.';
+    return;
+  }
+
+  if (!rango || !datosRango) {
+    mensajeError.textContent = 'Selecciona un rango.';
     return;
   }
 
@@ -1993,7 +2045,11 @@ async function guardarNuevoJugador() {
         .insert({
           alias: alias,
           alias_catalog_id: idCategoria,
-          photo_url: photoUrl
+          photo_url: photoUrl,
+          feathers: plumas === '' ? null : Number(plumas),
+          club_rank: datosRango.nivel ? rango : null,
+          rank_level: datosRango.nivel,
+          rank_symbol: datosRango.simbolo
         })
         .select('id')
         .single();
@@ -2002,8 +2058,6 @@ async function guardarNuevoJugador() {
       throw errorInsercion;
     }
 
-    // Si estamos preparando una partida, el nuevo jugador
-    // queda seleccionado automáticamente en el censo.
     if (partidaSeleccionada !== null) {
       participantesSeleccionados.add(nuevoJugador.id);
     }
@@ -2011,6 +2065,8 @@ async function guardarNuevoJugador() {
     campoAlias.value = '';
     campoCategoria.value = '';
     campoFoto.value = '';
+    campoPlumas.value = '';
+    campoRango.value = '';
 
     vistaFoto.src = '';
     vistaFoto.style.display = 'none';
