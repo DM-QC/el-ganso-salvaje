@@ -2240,6 +2240,7 @@ async function guardarNuevoJugador() {
   }
 }
 
+
 function actualizarColorCategoria(idCategoria) {
   const panel = document.querySelector(
     `.participantes-categoria[data-categoria="${idCategoria}"]`
@@ -2253,9 +2254,17 @@ function actualizarColorCategoria(idCategoria) {
 
   const casillas = panel.querySelectorAll('input[type="checkbox"]');
 
-  const haySeleccionados = Array.from(casillas).some(
-    casilla => participantesSeleccionados.has(casilla.value)
-  );
+  let haySeleccionados;
+
+  if (casillas.length > 0) {
+    haySeleccionados = Array.from(casillas).some(
+      casilla => participantesSeleccionados.has(casilla.value)
+    );
+  } else {
+    // Si aún no se han cargado las casillas,
+    // conservar el estado de selección que ya tenía la categoría.
+    haySeleccionados = boton.classList.contains('resaltada');
+  }
 
   const estaAbierta = panel.style.display !== 'none';
 
