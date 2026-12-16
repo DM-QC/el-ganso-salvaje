@@ -403,33 +403,42 @@ h2 {
 .boton-editar-jugador {
   flex: 0 0 38px;
   width: 38px;
-  height: 38px;
   min-width: 38px;
+  height: 38px;
   min-height: 38px;
+  margin: 0 0 0 auto;
   padding: 0;
-  margin-left: auto;
+  border: 2px solid var(--oro);
+  border-radius: 9px;
+  background: var(--verde2);
+  color: var(--oro);
   font-size: 19px;
-  line-height: 1;
-  border: 1px solid #c5a45b;
-  border-radius: 8px;
-  background: #fffdf5;
-  color: #183c2b;
-  cursor: pointer;
+  box-shadow: none;
+}
+
+.boton-editar-jugador:active {
+  transform: none;
+  box-shadow: none;
 }
 
 .eliminar {
-  display: block;
-  width: 100%;
-  min-height: 52px;
-  margin-top: 12px;
-  padding: 10px;
-  border: 2px solid #a52a2a;
-  border-radius: 10px;
-  background: #a52a2a;
+  width: auto;
+  min-width: 110px;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid var(--oro);
+  border-radius: 12px;
+  background: var(--rojo);
   color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: none;
+}
+
+.eliminar:active {
+  transform: translateY(3px);
+  box-shadow: none;
 }
   
 .fila-participante input {
@@ -652,6 +661,42 @@ h2 {
 .botones-censo button:hover {
   background: #20618f;
   border-color: white;
+}
+
+.botones-edicion {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 90%;
+  margin: 12px auto;
+}
+
+.botones-edicion button {
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 6px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: none;
+}
+
+.botones-edicion .empezar {
+  flex: 1;
+  min-width: 0;
+}
+
+.botones-edicion .eliminar {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 90px;
+  background: var(--rojo);
+  color: white;
+}
+
+.botones-edicion button:active {
+  transform: translateY(2px);
+  box-shadow: none;
 }
   
 </style>
@@ -952,13 +997,15 @@ supabaseClient
     </div>
   </div>
 
-  <button class="empezar" onclick="guardarCambiosJugador()">
-    💾 GUARDAR CAMBIOS
-  </button>
+  <div class="botones-edicion">
+    <button class="empezar" onclick="guardarCambiosJugador()">
+      💾 GUARDAR CAMBIOS
+    </button>
 
-  <button class="eliminar" onclick="eliminarJugador()">
-    🗑️ ELIMINAR JUGADOR
-  </button>
+    <button class="eliminar" onclick="eliminarJugador()">
+      🗑️ ELIMINAR
+    </button>
+  </div>
 
   <button class="volver" onclick="mostrar('censo')">
     ← VOLVER AL CENSO
@@ -1140,7 +1187,7 @@ async function eliminarJugador() {
     alert('No se ha podido eliminar o retirar al jugador. No se han completado los cambios.');
   } finally {
     boton.disabled = false;
-    boton.textContent = '🗑️ ELIMINAR JUGADOR';
+    boton.textContent = '🗑️ ELIMINAR';
   }
 }
   
