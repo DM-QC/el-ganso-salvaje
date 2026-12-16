@@ -714,6 +714,34 @@ h2 {
   transform: translateY(3px);
   box-shadow: 0 1px 0 #593d19;
 }
+
+/* Categoría, plumas y rango en una sola fila */
+#editar-jugador .fila-datos-jugador {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1.2fr;
+  gap: 6px;
+  width: 100%;
+}
+
+#editar-jugador .fila-datos-jugador > div {
+  min-width: 0;
+}
+
+#editar-jugador .fila-datos-jugador label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+#editar-jugador .fila-datos-jugador input,
+#editar-jugador .fila-datos-jugador select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 6px 4px;
+  font-size: 13px;
+}
   
 </style>
 
@@ -990,26 +1018,30 @@ supabaseClient
       placeholder="Nombre o alias del jugador"
     >
 
-    <select id="categoria-editar-jugador" required>
-      <option value="">Selecciona su categoría</option>
-    </select>
+<div class="fila-datos-jugador">
 
-    <label for="plumas-editar-jugador">
-      Plumas
-    </label>
+  <div>
+    <label for="categoria-editar-jugador">Categoría</label>
+    <select id="categoria-editar-jugador" required>
+      <option value="">Categoría</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="plumas-editar-jugador">Plumas</label>
     <input
       type="number"
       id="plumas-editar-jugador"
-      placeholder="Número de plumas"
+      placeholder="Plumas"
       step="0.01"
       min="0"
     >
+  </div>
 
-    <label for="rango-editar-jugador">
-      Rango
-    </label>
+  <div>
+    <label for="rango-editar-jugador">Rango</label>
     <select id="rango-editar-jugador" required>
-      <option value="">Selecciona su rango</option>
+      <option value="">Rango</option>
       <option value="Demente">🧿 Demente</option>
       <option value="Sabio">🦉 Sabio</option>
       <option value="Juez">📜 Juez</option>
@@ -1019,6 +1051,9 @@ supabaseClient
       <option value="Infante">🐣 Infante</option>
       <option value="Huevo">🥚 Huevo</option>
     </select>
+  </div>
+
+</div>
 
     <div id="zona-foto-editar-jugador">
       <label for="foto-editar-jugador">
