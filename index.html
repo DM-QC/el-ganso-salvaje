@@ -410,8 +410,8 @@ h2 {
   padding: 0;
   border: 2px solid var(--oro);
   border-radius: 9px;
-  background: var(--verde2);
-  color: var(--oro);
+  background: var(--blanco);
+  color: var(--verde);
   font-size: 19px;
   box-shadow: none;
 }
@@ -672,24 +672,27 @@ h2 {
 }
 
 .botones-edicion button {
-  min-height: 48px;
+  display: block;
+  min-height: 52px;
   margin: 0;
-  padding: 8px 6px;
+  padding: 9px 6px;
+  border: 2px solid var(--oro);
   border-radius: 12px;
-  font-size: 14px;
-  font-weight: 900;
+  font-size: clamp(13px, 2vw, 16px);
+  font-weight: 500;
   box-shadow: none;
 }
 
 .botones-edicion .empezar {
   flex: 1;
+  width: auto;
   min-width: 0;
 }
 
 .botones-edicion .eliminar {
-  flex: 0 0 auto;
-  width: auto;
-  min-width: 90px;
+  flex: 0 0 30%;
+  width: 30%;
+  min-width: 0;
   background: var(--rojo);
   color: white;
 }
@@ -697,6 +700,18 @@ h2 {
 .botones-edicion button:active {
   transform: translateY(2px);
   box-shadow: none;
+}
+
+.botones-censo .anadir-ganso {
+  background: var(--verde2);
+  color: white;
+  border: 3px solid var(--oro);
+  box-shadow: 0 4px 0 #593d19;
+}
+
+.botones-censo .anadir-ganso:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #593d19;
 }
   
 </style>
@@ -884,7 +899,7 @@ supabaseClient
   <div id="lista-participantes"></div>
 
   <div class="botones-censo">
-    <button class="empezar" onclick="mostrar('nuevo-jugador')">
+    <button class="anadir-ganso" onclick="mostrar('nuevo-jugador')">
       + AÑADIR GANSO
     </button>
 
