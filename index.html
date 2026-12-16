@@ -994,6 +994,32 @@ supabaseClient
       <option value="">Selecciona su categoría</option>
     </select>
 
+    <label for="plumas-editar-jugador">
+      Plumas
+    </label>
+    <input
+      type="number"
+      id="plumas-editar-jugador"
+      placeholder="Número de plumas"
+      step="0.01"
+      min="0"
+    >
+
+    <label for="rango-editar-jugador">
+      Rango
+    </label>
+    <select id="rango-editar-jugador" required>
+      <option value="">Selecciona su rango</option>
+      <option value="Demente">🧿 Demente</option>
+      <option value="Sabio">🦉 Sabio</option>
+      <option value="Juez">📜 Juez</option>
+      <option value="Soldado">✊ Soldado</option>
+      <option value="Amante">💖 Amante</option>
+      <option value="Colegial">📚 Colegial</option>
+      <option value="Infante">🐣 Infante</option>
+      <option value="Huevo">🥚 Huevo</option>
+    </select>
+
     <div id="zona-foto-editar-jugador">
       <label for="foto-editar-jugador">
         Fotografía del jugador
@@ -1270,7 +1296,7 @@ async function editarJugador(idJugador) {
 
   const { data: jugador, error } = await supabaseClient
     .from('players')
-    .select('id, alias, photo_url, alias_catalog_id')
+    .select('id, alias, photo_url, alias_catalog_id, feathers, club_rank')
     .eq('id', idJugador)
     .single();
 
@@ -1286,6 +1312,12 @@ async function editarJugador(idJugador) {
 
   document.getElementById('categoria-editar-jugador').value =
     jugador.alias_catalog_id || '';
+
+  document.getElementById('plumas-editar-jugador').value =
+    jugador.feathers ?? '';
+  
+  document.getElementById('rango-editar-jugador').value =
+    jugador.club_rank || '';          
 
   const vista = document.getElementById('vista-foto-editar-jugador');
   const zonaFoto = document.getElementById('zona-foto-editar-jugador');
@@ -1313,7 +1345,33 @@ async function editarJugador(idJugador) {
   mostrar('editar-jugador');
 }
 
+function actualizarDatosRangoEditarJugador() {
+  const rangos = {
+    'Demente': { nivel: 8, simbolo: '🧿' },
+    'Sabio': { nivel: 7, simbolo: '🦉' },
+    'Juez': { nivel: 6, simbolo: '📜' },
+    'Soldado': { nivel: 5, simbolo: '✊' },
+    'Amante': { nivel: 4, simbolo: '💖' },
+    'Colegial': { nivel: 3, simbolo: '📚' },
+    'Infante': { nivel: 2, simbolo: '🐣' },
+    'Huevo': { nivel: 1, simbolo: '🥚' }
+  };
 
+  const rango = document.getElementById('rango-editar-jugador').value;
+  const datos = rangos[rango];
+
+  if (!datos) return null;
+
+  return {
+    club_rank: rango,
+    rank_level: datos.nivel,
+    rank_symbol: datos.simbolo
+  };
+}
+
+document.getElementById('rango-editar-jugador')
+  .addEventListener('change', actualizarDatosRangoEditarJugador);
+  
 async function guardarCambiosJugador() {
   const alias = document.getElementById('alias-editar-jugador')
     .value.trim();
@@ -1325,6 +1383,9 @@ async function guardarCambiosJugador() {
 
   const archivo = document.getElementById('foto-editar-jugador').files[0];
   const mensajeError = document.getElementById('error-editar-jugador');
+  const plumas = document.getElementById('plumas-editar-jugador').value;
+  const datosRango = actualizarDatosRangoEditarJugador();
+  const rango = document.getElementById('rango-editar-jugador').value;
   const boton = document.querySelector(
     '#editar-jugador button.empezar'
   );
@@ -1343,6 +1404,11 @@ async function guardarCambiosJugador() {
 
   if (!idCategoria) {
     mensajeError.textContent = 'Selecciona una categoría.';
+    return;
+  }
+  
+  if (!rango || !datosRango) {
+    mensajeError.textContent = 'Selecciona un rango.';
     return;
   }
 
@@ -1426,7 +1492,11 @@ async function guardarCambiosJugador() {
       .update({
         alias: alias,
         alias_catalog_id: idCategoria,
-        photo_url: photoUrl
+        photo_url: photoUrl,
+        feathers: plumas === '' ? null : Number(plumas),
+        club_rank: datosRango.club_rank,
+        rank_level: datosRango.rank_level,
+        rank_symbol: datosRango.rank_symbol
       })
       .eq('id', jugadorEnEdicion);
 
