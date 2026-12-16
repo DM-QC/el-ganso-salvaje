@@ -1710,7 +1710,7 @@ async function cargarCategorias() {
 async function elegirPartida(numero) {
   partidaSeleccionada = numero;
 
-  const { data, error } = await supabaseClient
+  const { error } = await supabaseClient
     .from('games')
     .upsert(
       {
@@ -1741,7 +1741,22 @@ async function elegirPartida(numero) {
   }
 
   partidaActualId = partida.id;
-  
+
+  const { data: jugadores, error: errorJugadores } = await supabaseClient
+    .from('game_players')
+    .select('player_id')
+    .eq('game_id', partidaActualId);
+
+  if (errorJugadores) {
+    console.error('Error al recuperar participantes:', errorJugadores.message);
+    alert('No se han podido recuperar los participantes de la partida.');
+    return;
+  }
+
+  participantesSeleccionados = new Set(
+    jugadores.map(jugador => jugador.player_id)
+  );
+
   console.log('Partida recuperada correctamente:', partida);
 
   mostrar('censo');
